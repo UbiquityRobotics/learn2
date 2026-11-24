@@ -1,570 +1,521 @@
 EZ-Map Guide
 ============
 
-.. Icons that will be used multiple times throughout this page:
+This guide walks through every part of EZ-Map: connecting to it, driving the robot, building and saving maps, creating routes, and automating the robot with goal actions and triggers.
 
-.. |calibration_button| image:: /_static/ez_map/icons/calibrations.svg
-   :alt: EZ-Map - calibration widget icon
-   :width: 55px
+.. note::
 
-.. |map_management_icon| image:: /_static/ez_map/icons/map_slam.svg
-   :alt: EZ-Map - map manegement icon
-   :width: 55px
-
-.. |view_switch_icon| image:: /_static/ez_map/icons/viewswitch_landscape.svg
-   :alt: EZ-Map - view switch widget icon
-   :width: 55px 
-
-.. |global_triggers_menu_icon| image:: /_static/ez_map/icons/route_trigger.svg
-   :alt: EZ-Map - global route trigger menu icon 
-   :width: 55px
-
-.. |route_management_icon| image:: /_static/ez_map/icons/routes.png
-   :alt: EZ-Map route manegement icon
-   :width: 55px
-
-.. |route_drive_forward_icon| image:: /_static/ez_map/icons/route_play.svg
-   :alt: EZ-Map drive forward icon
-   :width: 55px
-
-.. |route_drive_backward_icon| image:: /_static/ez_map/icons/route_reverse.svg
-   :alt: EZ-Map drive backward icon
-   :width: 55px
-
-.. |route_drive_stop_icon| image:: /_static/ez_map/icons/route_cancel.svg
-   :alt: EZ-Map stop icon
-   :width: 55px
-
-.. |settings_icon| image:: /_static/ez_map/icons/settings.svg
-   :alt: EZ-Map - settings widget icon
-   :width: 55px
-
-.. |uninitialized_battery_icon| image:: /_static/ez_map/icons/unknown.svg
-   :alt: EZ-Map -uninitialized batttery widget
-   :width: 55px
+   The screenshots on this page come from the EZ-Map simulator, so the map is a simple test room.
+   On a real robot the map shows your own surroundings, and the camera window shows the robot's live video.
 
 Connecting to EZ-Map
 ####################
 
-To start using the EZ-Map application, you should first connect to the robot.
-See :doc:`../driving/connecting` for details.  
-Write down the robot's IP that you will use when connecting to the robot.
+To start using EZ-Map, first connect to the robot.
+See :doc:`../driving/connecting` for details.
+Write down the robot's IP, since you will use it to open EZ-Map.
 
 .. note::
-   
-   The primary devices for using this application are smartphones and tablets. 
-   The reason for this is since they are easier to follow the robot with.
-   However, almost all devices that can run a browser should work.
 
-The EZ-Map interface is available on the following webpage:
+   EZ-Map works on phones, tablets and computers.
+   Phones and tablets are the most convenient, since you can walk next to the robot while you control it.
+   Any device with a modern browser works.
+
+EZ-Map is available on the following address:
 
 .. code-block:: bash
 
-    http://<ROBOT-IP>:3000
+    http://<ROBOT-IP>/
 
 Alternatively, you can use the robot's hostname (where ``XXXX`` is your robot's unique ID):
 
 .. code-block:: bash
 
-    http://ubiquityrobotXXXX.local:3000
+    http://ubiquityrobotXXXX.local/
 
-.. note:: 
+.. note::
 
-   This ``ROBOT-IP`` is the same IP that you used to connect to the robot. 
-   If you followed the :doc:`../driving/connecting` properly then you should have this IP.
-   The hostname method may or may not work depending on your network's DNS or mDNS configuration.
-
+   This ``ROBOT-IP`` is the same IP that you used to connect to the robot.
+   The hostname may or may not work, depending on your network's DNS or mDNS configuration.
 
 .. danger::
 
-   **CHECK YOUR BROWSER ADDRESS BAR!** 
-   
-   Modern browsers (like Chrome or Safari) often automatically force an ``https://`` connection. 
-   EZ-Map **requires** ``http://`` to function. If the page does not load, or you see a "Connection Refused" error, manually change the ``https://`` back to ``http://`` in your address bar.
+   **CHECK YOUR BROWSER ADDRESS BAR!**
 
+   Modern browsers (like Chrome or Safari) often switch to an ``https://`` connection automatically.
+   EZ-Map **requires** ``http://``. If the page does not load, or you see a "Connection Refused" error, change ``https://`` back to ``http://`` in the address bar.
 
 .. warning::
 
-   If you are connected to the robot using the robot's Wi-Fi, you will **not** have internet access. 
-   Therefore, if you are using a device with enabled moile data transfer, disable it before connecting, since the mobile device won't route packets through the robot by default.
-   To use both the robot and the internet, switch to local network connection option. 
-   
+   If you are connected to the robot's own Wi-Fi, you will **not** have internet access.
+   If your phone also has mobile data turned on, turn it off while using EZ-Map, because phones do not send traffic through a Wi-Fi network without internet by default.
+   To use the robot and the internet at the same time, connect the robot to your local network instead.
+
    See :doc:`../driving/connecting` for details.
 
-Optional: Add to Home Screen
-############################
+The interface
+#############
 
-.. note:: 
-   
-   The application can be used straight away.
-   However, saving it as home screen application (see the image bellow) eliminates certain usage issues, so it is recommneded.
+EZ-Map opens on the map of the robot's surroundings.
+On a computer or tablet, the buttons are on both sides of the screen:
 
-On certain occasions the required manifest file is not sent (**3**) which when saved will not launch the full screen setup properly. 
-Please repeat the addition (and cancel unless the icon is shown) until it appears properly.
-
-.. image:: /_static/ez_map/homescreen.png
-   :alt: Ez-Map - Adding to the home screen 
+.. image:: /_static/ez_map/v2/overview_desktop.png
+   :alt: EZ-Map on a computer screen
    :align: center
    :width: 800px
 
 |
+
+- **Left side:** Battery, Calibrate, Camera, Snapshot, and Keyboard (or Joystick on touch screens).
+- **Right side:** Video View, Settings, Rosbag and Defaults.
+- **Top left:** the status bar. It shows whether EZ-Map is connected, whether the system is OK, whether the map is saved, and whether the robot is mapping or localizing.
+- **Top right, next to the map:** the Map, Routes and Triggers buttons.
+- **Bottom:** the route controls in the middle, and the zoom buttons on the right (zoom in, zoom out, fit the whole map, center on the robot).
+
+On a phone held upright, the same buttons move to a bar at the bottom of the screen:
+
+.. image:: /_static/ez_map/v2/overview_phone.png
+   :alt: EZ-Map on a phone in portrait mode
+   :align: center
+   :width: 300px
+
+|
+
+Status and system details
+-------------------------
+
+Press the status bar to open the system details: motors, LiDAR, odometry, localization, map size, unsaved map changes, camera, and the robot's CPU and memory use.
+A green dot means that part is working; yellow and red point to what needs attention.
+
+.. image:: /_static/ez_map/v2/status_details.png
+   :alt: EZ-Map - system details
+   :align: center
+   :width: 450px
+
+|
+
+.. note::
+
+   If the map stays empty after start-up, open the system details.
+   They show what is missing, for example no data from the motors (the motor controller is not running yet) or no LiDAR points (the LiDAR is disconnected or not configured).
+   Wait a minute after the robot boots, or move the robot a little so the LiDAR can collect data for the first map.
+
+Battery
+-------
+
+The Battery button shows the charge level. Press it to see the charge and the battery voltage.
+
+.. image:: /_static/ez_map/v2/battery.png
+   :alt: EZ-Map - battery details
+   :align: center
+   :width: 400px
+
+|
+
+If it shows "No battery data from the motor controller yet", the motor controller has not connected.
+Wait a few seconds. If it stays like this for more than a minute or two, something is wrong with the motor control.
+
+.. warning::
+
+   Lead acid batteries should not be deep-cycled, for the best lifetime.
+   Keep them between 50 and 100%; below that, voltage drops can cause system issues.
+
+   See :doc:`../requirements/batteries` for details.
 
 Initial setup
 #############
 
 .. important::
 
-   This setup must be performed at least once on everey robot the first time you use the LiDAR. 
-   After configuration, the LiDAR will retain these settings on each boot. 
-   On a fresh image, however, the setup must be repeated to ensure proper operation.
+   Do this at least once on every robot, the first time you use the LiDAR, and again after flashing a fresh image.
+   The robot keeps the settings on every boot after that.
 
-When the robot first starts, you'll be asked to provide a location and orientation for your sensors. 
-The process can also be skipped by opening and closing the menu once and can later be accessed in the calibration menu (|calibration_button|).
+Press **Calibrate** to tell EZ-Map where the sensors are mounted on the robot.
+There is a tab for each sensor (LiDAR, Camera and GPS).
+For each one, set the offset from the center of the robot (forward, left, up, in meters) and its rotation (roll, pitch, yaw).
+The preview shows the sensor on the robot from the top and from the side, and the map updates live while you change the values.
 
-.. image:: /_static/ez_map/calibration_and_sensor_setup.png
-   :alt: Ez-Map - Calibration page
+.. image:: /_static/ez_map/v2/calibration.png
+   :alt: EZ-Map - sensor calibration
    :align: center
-   :width: 800px
+   :width: 600px
 
 |
 
-.. important:: 
+Press **Save** to store the values. The robot software restarts to apply them, which takes a short while.
+**Revert** goes back to the saved values.
 
-   This step is absolutely essential to make sure your robot is configured properly.
+.. important::
 
-Menus and actions
+   This step is essential: with wrong sensor positions, the map and the robot's position on it will be wrong.
+
+Driving the robot
 #################
 
-The application contains a collection of sub-menus and actions represented by icons that are described in this section.
-The icons should always be visible somewhere in the application interface, however, their size and location may differ depending on the screen orientation.
-Since the design of EZ-Map is modular, these can be added or removed, or even custom ones can be written.
+On a computer, the Keyboard panel opens on the map.
+Drive with the keys shown on the buttons, or click the buttons:
 
-.. To see more on how to add these buttons visit: :doc:`./ez_map_advanced`.
+- **Gaming** layout: ``W`` forward, ``X`` backward, ``A`` / ``D`` turn, ``Q`` / ``E`` / ``Y`` / ``C`` diagonals, ``S`` stop.
+- **Teleop** layout: ``I`` forward, ``,`` backward, ``J`` / ``L`` turn, ``U`` / ``O`` / ``M`` / ``.`` diagonals, ``K`` stop.
+- The arrow keys and the space bar (stop) work in both layouts.
 
-.. image:: /_static/ez_map/icons/viewswitch_landscape.svg
-   :alt: EZ-Map - View Swap button
-   :align: left
-   :width: 55px
+The **Linear** and **Angular** sliders set the driving and turning speed.
+Hide the panel with the **–** button, and bring it back with **Keyboard** on the left side.
 
-Pressing it swaps between the applications main views.
-These views by default are the camera video stream and navigation system, which shows a map of the robot's surroundings generated by the LiDAR.  
+On phones and tablets, a joystick appears instead.
+Drag the joystick in the direction you want to drive; the slider under it sets the speed.
+Hide it with **–**, and bring it back with **Joystick**.
 
-.. image:: /_static/ez_map/icons/100.svg
-   :alt: EZ-Map battery widget icon
-   :align: left
-   :width: 55px
-
-Shows the percentage of charge of the robot's battery, 
-When pressed, it shows a menu with voltage and percentage values.
-
-.. warning::
-
-   Lead acid batteries should not be deep-cycled for best longetivity.
-   It is also best to keep them in the range of 50-100%, otherwise, system issues can occur due to excessive voltage drops.
-
-   See :doc:`../requirements/batteries` for details.
-
-.. image:: /_static/ez_map/icons/calibrations.svg
-   :alt: EZ-Map - callibration button
-   :align: left
-   :width: 55px
-
-A collection of three different setup menus that allow easy setup of the robot's LiDAR, camera, and wheels.
-This should ideally be done before use to make sure the robot performs as expected.
-
-
-.. image:: /_static/ez_map/icons/record_off.svg
-   :alt: EZ-Map - record button
-   :align: left
-   :width: 55px
-
-Opens the menu that lets user record all of the robot's current internal data as a rosbag file (with an option for AVI video export) to an external USB drive (if plugged in) or onto the SD card.
-
-.. image:: /_static/ez_map/icons/photo.svg
-   :alt: EZ-Map - photo button
-   :align: left
-   :width: 55px
-
-Takes a photo from the video stream and downloads it through the browser to your device directly. 
-
-.. warning::
-
-   On some browsers this may override the current tab.
-
-.. image:: /_static/ez_map/icons/map_defaults_settings.svg
-   :alt: EZ-Map - map defaults settings button
-   :align: left
-   :width: 55px
-
-Opens a menu that lets the user set default options for the map on EZ-Map boot.
+.. image:: /_static/ez_map/v2/overview_phone_landscape.png
+   :alt: EZ-Map joystick on a phone in landscape mode
+   :align: center
+   :width: 600px
 
 |
 
-.. image:: /_static/ez_map/icons/settings.svg
-   :alt: EZ-Map - settings button
-   :align: left
-   :width: 55px
+Both the keyboard panel and the joystick can be dragged anywhere on the screen.
 
-Opens a menu for all general robot settings: speed limits, control scheme, system power, etc.
+See :doc:`../driving/ez_map_simple_drive` for a short driving walkthrough.
 
-.. image:: /_static/ez_map/settings_menu.jpg
-   :alt: EZ-Map - settings menu
+Camera
+######
+
+- **Camera** opens a small camera window over the map. Drag it anywhere on the screen; double-click it to put it back in its corner.
+  The gear in its title bar opens the camera settings.
+- **Video View** shows the camera full screen. Press it again to go back to the map.
+- **Snapshot** saves a picture from the camera to your device.
+
+In **Settings → Camera** you can pick the image topic and rotate the video by 0°, 90°, 180° or 270°.
+The rotation is stored on the robot, so every device sees the video the same way.
+
+Mapping
+#######
+
+Map menu
+--------
+
+Press **Map** to open the map menu.
+
+.. image:: /_static/ez_map/v2/map_menu.png
+   :alt: EZ-Map - map menu
+   :align: center
+   :width: 400px
+
+|
+
+The robot's mapping software works in two modes, which you switch at the top of the menu:
+
+1. **Mapping** (SLAM, Simultaneous Localization and Mapping): the robot builds or extends a map of its surroundings while tracking where it is on that map.
+   Use it in a new place, or to extend an existing map.
+
+2. **Localize**: the robot uses a fixed, saved map, and only works out where it is by matching what the LiDAR sees to the map.
+   Loading a saved map switches to this mode automatically, so the map stays as it is.
+
+The status bar always shows the current mode.
+
+Saving and loading maps
+-----------------------
+
+**Save map…** saves the current map. Type a new name, or pick an existing map to overwrite it.
+
+.. image:: /_static/ez_map/v2/save_map.png
+   :alt: EZ-Map - save map
+   :align: center
+   :width: 550px
+
+|
+
+.. warning::
+
+   Maps are not saved automatically.
+   While the map has unsaved changes, the status bar shows **Unsaved map**. Save it again to keep the changes.
+
+**Load map…** lists the saved maps. Select one and press **Load selected**.
+The routes of that map are loaded with it.
+
+.. image:: /_static/ez_map/v2/load_map.png
+   :alt: EZ-Map - load map
+   :align: center
+   :width: 550px
+
+|
+
+**Reset map** clears the current map and its routes, and starts a new map in mapping mode from where the robot is now.
+Saved maps are not deleted.
+
+Landmarks
+---------
+
+The mapping software also uses landmarks to locate the robot more accurately.
+Landmarks are ArUco markers: print them and place them where the camera can see them.
+Once a marker is detected accurately enough, it is added to the map and shown on it like this:
+
+.. image:: /_static/ez_map/landmark.png
+   :alt: EZ-Map - marker on the map
+   :align: center
+   :width: 100px
+
+|
+
+The small dots around the robot show where the software thinks the robot could be; the closer together they are, the more certain it is.
+
+.. note::
+
+   For correct marker positions, the camera position must be set in **Calibrate** (see `Initial setup`_).
+
+Localizing on a loaded map
+--------------------------
+
+When you load a map, the robot may not be where it was when the map was made, so it can appear in the wrong place.
+The red dots are what the LiDAR sees right now; when the robot is placed correctly, they line up with the black walls of the map.
+
+To give the robot a good starting point:
+
+1. Press on the robot on the map and drag it to where it really is, then release.
+2. Point in the direction the robot is facing, then tap (or click) to set it.
+
+When the red dots roughly line up with the walls, the robot will lock onto the map as soon as it starts moving.
+
+Map and navigation defaults
+---------------------------
+
+Press **Defaults** to choose what the robot loads when it boots: the startup map, a default route, whether to load them on startup, and the robot's starting position on the map.
+**Use robot's current pose** fills in the position from where the robot is now.
+
+.. image:: /_static/ez_map/v2/map_defaults.png
+   :alt: EZ-Map - map and navigation defaults
+   :align: center
+   :width: 550px
+
+|
+
+Routes
+######
+
+Press **Routes** to open route management, where you create, select and delete routes.
+
+.. image:: /_static/ez_map/v2/routes_menu.png
+   :alt: EZ-Map - route management
+   :align: center
+   :width: 600px
+
+|
+
+.. note::
+
+   Routes belong to a map and are saved and loaded together with it.
+   If the map isn't saved, route changes are lost when the robot shuts down.
+
+Creating a route
+----------------
+
+Press **New route**, enter a name, and press **Create**.
+(If the map has no routes yet, double-tapping the map also starts a new one.)
+Then edit the route on the map:
+
+- **Double-tap** (or double-click) an empty spot to add a goal at the end of the route.
+- **Double-tap a line** between two goals to insert a goal there.
+- **Double-tap a goal** to delete it.
+- **Drag a goal** to move it.
+- **Undo**, above the route controls, takes back the last change.
+
+The arrows on the goals show the direction the robot drives.
+Routes that are not selected are shown greyed out.
+
+.. image:: /_static/ez_map/v2/route_goals.png
+   :alt: EZ-Map - route with goals
+   :align: center
+   :width: 550px
+
+|
+
+.. tip::
+
+   To stop goals from being moved by accident, especially on small screens, turn on **Lock goal movement** in route management (or **Goal lock** in **Settings → Navigation**).
+   Turn it off again to edit the route.
+
+Driving a route
+---------------
+
+The route controls at the bottom of the screen show the selected route and its state.
+
+- **Play** drives the route forward, in the direction of the arrows.
+- **Rewind** drives the route backward.
+
+The robot first goes to the nearest goal, then follows the route to the last goal and stops there, unless the route is a loop.
+While the robot drives, the button turns into a red **stop** button; press it to stop the robot and cancel the route.
+
+.. image:: /_static/ez_map/v2/route_driving.png
+   :alt: EZ-Map - robot driving a route
+   :align: center
+   :width: 550px
+
+|
+
+Goal actions
+------------
+
+Each goal can have actions that the robot runs when it reaches it.
+Press and hold a goal for about a second to open its actions, then press **Add action**.
+
+.. image:: /_static/ez_map/v2/goal_actions.png
+   :alt: EZ-Map - goal actions
+   :align: center
+   :width: 550px
+
+|
+
+The robot runs the actions one after another:
+
+- **Wait for Continue:** stops until someone presses **Continue** on the banner that appears in EZ-Map.
+- **Wait:** waits the given number of seconds.
+- **Rotate:** turns to face forward, left, right or backwards.
+- **Set Speed:** sets the driving speed (m/s) from this goal on.
+- **Run Bash Command:** runs a command on the robot, for example your own script, or sends data to other parts of the system.
+- **Drive - Forwards / Drive - Backwards:** starts a route (this one or another) in that direction.
+
+In the example above, the robot waits 5 seconds at the goal, then continues at 0.3 m/s.
+Goals with actions get a different icon on the map.
+
+Looping
+-------
+
+There are two ways to make the robot drive continuously:
+
+1. **Closed loop:** drag the last goal onto the first one (the route needs at least three goals); it snaps into place.
+   The route turns purple, and the route controls show **loop**.
+   The robot then drives the route until you stop it.
+
+   .. image:: /_static/ez_map/v2/route_loop.png
+      :alt: EZ-Map - looped route
+      :align: center
+      :width: 550px
+
+   |
+
+   .. note::
+
+      In a closed loop, the first and last goal are the same goal, so only the first goal's actions run there.
+
+2. **Ping-pong:** give the last goal the action **Drive - Backwards** and the first goal **Drive - Forwards**.
+   The robot drives the route forward, back to the start, and forward again.
+   Leave out the first goal's action for a single there-and-back trip.
+   You can also start other routes from these actions to chain several routes together.
+
+Grid driving routes
+-------------------
+
+A grid driving route covers an area in parallel lanes, for example to cover a whole room.
+In route management, press **New grid driving route**, then double-tap the corners of the area on the map (at least three), or choose **Cover whole map**, and press **Generate route**.
+Grid driving routes are marked **GD** in the route list.
+
+The lane spacing, the distance kept from walls and the routing algorithm are set in **Settings → Navigation → Grid driving defaults**.
+
+Initialization triggers
+#######################
+
+Press **Triggers** to set up actions that run by themselves when a condition is met, instead of when the robot reaches a goal.
+
+.. image:: /_static/ez_map/v2/triggers.png
+   :alt: EZ-Map - initialization triggers
+   :align: center
+   :width: 600px
+
+|
+
+Press **Add new trigger**, then choose when it runs:
+
+- **Battery** more than / less than a percentage.
+- **Detected AR marker** with a given marker ID.
+
+Then add the actions it runs, in order: **Map - Load**, **Drive - Forwards**, **Drive - Backwards**, **Drive - Stop**, **Wait**, **Set Speed** and **Run Bash Command**.
+Each trigger runs at most once every 30 seconds.
+The switch at the top turns all triggers on or off, so you can keep the list without running it.
+
+Some examples:
+
+- When the battery drops below 60%, stop driving the route.
+- When the robot sees marker 23, load a saved map and start a route. You can then drive the robot into a room by hand, and once it sees the marker it takes over and runs the route by itself.
+
+.. note::
+
+   Triggers and actions run on the robot, so they keep working when the browser is closed.
+
+.. note::
+
+   The robot does **not** find its position on a loaded map by itself.
+   Start it near the map's starting point, or set its position as described in `Localizing on a loaded map`_.
+
+Safety
+######
+
+Collision stops
+---------------
+
+The robot stops by itself when there is an obstacle in its way, and EZ-Map shows why it stopped.
+From there you can close the message, steer around the obstacle by hand (**Manual obstacle avoid**), or stop the route (**Stop robot and close**).
+
+T-junction collision check
+--------------------------
+
+When the robot turns right on a marker, it also stops if something is on its left, since another robot could be coming from the main route.
+In corridors that turn right, the wall on the left can trigger this check.
+Turn it off in **Settings → Navigation → T-Junction collision check**. The setting is kept after a reboot.
+
+Emergency stop (E-Stop)
+-----------------------
+
+When the E-Stop button on the robot is pressed, the motors lose power, and EZ-Map shows a red banner and **E-Stop pressed** in the status bar.
+
+.. image:: /_static/ez_map/v2/estop_banner.png
+   :alt: EZ-Map - E-Stop warning
    :align: center
    :width: 800px
+
+|
+
+To drive again, release the E-Stop button: on most robot models, turn it until it pops out.
+EZ-Map confirms when the robot can drive again.
+
+Recording data (Rosbag)
+#######################
+
+Press **Rosbag** to record the robot's data (ROS topics) to a bag file on the robot.
+Choose the topics (or **Defaults**, **All**, **None**), optionally give the recording a name, and press record.
+While recording, the Rosbag button shows the elapsed time.
+Under **Recorded bags** you can download recordings to your device or delete them.
+
+.. image:: /_static/ez_map/v2/rosbag.png
+   :alt: EZ-Map - rosbag recording
+   :align: center
+   :width: 550px
+
+|
+
+Settings
+########
+
+Press **Settings** for all configuration in one place:
+
+- **Navigation:** goal lock, the T-junction collision check, and the grid driving defaults.
+- **Startup:** the map and navigation defaults (see `Map and navigation defaults`_).
+- **Camera:** image topic and video rotation.
+- **Sensors:** sensor calibration (see `Initial setup`_).
+- **Features:** turn parts of EZ-Map on or off.
+- **Power:** **Restart Stack** (restarts the robot software), **Reboot** and **Power off**.
+
+.. image:: /_static/ez_map/v2/settings.png
+   :alt: EZ-Map - settings
+   :align: center
+   :width: 550px
 
 |
 
 .. important::
 
-   Powering off or rebooting the robot is not instant.
-   After pressing the buttons it will take about a minute to take effect.
-
-Remote control
-##############
-
-
-Assuming the camera is connected correctly, one of the main two screens (|view_switch_icon|) should show the video stream from the robot.
-
-The robot can be driven around using the joysticks which show up by default, see :doc:`../driving/ez_map_simple_drive` for details.
-
-.. note::
-
-   You can select alternative control schemes in the settings menu (|settings_icon|).
-
-.. TODO: Add the image of the video stream. 
-
-.. **Coming soon**: image content for the video stream.
-
-.. **IMAGE INCOMING**
-
-.. .. image:: /_static/ez_map/ezmap_video_stream.png
-..    :alt: EZ-Map - video stream
-..    :align: center
-..    :width: 400px
-
-.. |
-
-.. note:: 
-
-   If the battery widget appears as gray (|uninitialized_battery_icon|), then the MCB and motor node have not yet connected.
-   You may need to wait few more seconds until the robot is ready to go.
-   If it persists for longer than a minute or two, then it may be an indicator that there's something wrong with the motor control.
-
-
-Mapping
-#######
-
-To start mapping the robot's surroundings, first switch to the navigation view (|view_switch_icon|).
-The interface shown should look like this:
-
-.. image:: /_static/ez_map/ezmap_navigation_view.jpg
-   :alt: EZ-Map - navigation view
-   :align: center
-   :width: 800px
-
-|
-
-.. note::
-
-   If the screen displays a checklist instead of the map, wait a minute for the system to initialize or gently move the robot so the LiDAR can collect enough data for the first map build.
-   If the checklist remains, the system likely isn't receiveing the required input. 
-   For example: the motor node may not be running (no battery data) or the LiDAR may be disconnected or misconfigured. 
-   The checklist will indicate what's missing.
-
-.. TODO: add some troubleshooting options
-
-.. image:: /_static/ez_map/ezmap_navigation_view_checklist.png
-   :alt: EZ-Map - navigation view checklist
-   :align: center
-   :width: 800px
-
-|
-
-Map Management
---------------
-
-Clicking the map management icon (|map_management_icon|) opens a dropdown menu. 
-From here, you can view saved maps, load a selected map, or create and save a new one.
-Resetting the map clears the currently displayed map (without deleting saved maps) and sets the starting point (0,0) to the robot's current location.
-
-.. image:: /_static/ez_map/map_dropdown.jpg
-   :alt: EZ-Map - map dropdown
-   :align: center
-   :width: 100px
-
-|
-
-The robot's mapping software can operate in two modes:
-
-1. In **SLAM** (Simultaneous Localization and Mapping) mode, or simply *mapping* mode, the robot operates in an unknown or partially known environment.
-   It builds or extends a map of its surroundings while tracking its position within that evolving map.
-
-2. In **Localization Mode**, the robot relies on a pre-loaded, fixed map. 
-   It determines its position by matching observed features to those on the static map.
-
-
-**INCOMING EXPLORATION MODE EXPLANATION**
-
-.. image:: /_static/ez_map/map_exploration_mode.jpg
-   :alt: EZ-Map - exploration mode popup
-   :align: center
-   :width: 800px
-
-|
-
-.. warning::
-
-   Maps are not automatically saved.
-   If you want to save changes, make sure you save the map again.
-
-
-.. note::
-
-   It is possible to switch from SLAM (mapping) mode to a localization-only mode at any time by clicking the bottom slider.
-   When a saved map is loaded, it will automatically go into localization mode, so the map is preserved as-is.
-   However, you can switch back to mapping to extend existing maps.
-
-
-Landmarks
----------
-
-The hybrid particle filter SLAM also supports landmarks to improve localization accuracy.
-These landmarks are implemented as ArUco markers, which can be printed and placed within the camera's view.
-Once detected with sufficient accuracy, they are added to the map and displayed as shown below.
-
-.. image:: /_static/ez_map/landmark.png
-   :alt: EZ-Map - ArUco marker
-   :align: center
-   :width: 100px
-
-|
-
-.. note::
-
-   In order to get the correct positional data, it is crucial to set up the camera position.
-   This can be done in the calibration (|calibration_button|).
-
-.. TODO: Will this be already set up in the images?
-
-
-Localizing on a loaded map
---------------------------
-
-On loading a new map, the robot may not be in the same place as when it was when the map was created. 
-As such, it may be shown out of position:
-
-.. image:: /_static/ez_map/unlocalized_map.png
-   :alt: EZ-Map - Unlocalized map
-   :align: center
-   :width: 600px
-
-|
-
-To give the system a good starting reference, drag and drop the robot so the red dots align with the black walls.
-After placement, an arrow appears indicating the forward direction. 
-
-- On mobile, rotate the robot with an extra tap-and-drag. 
-- On Desktop, move the robot mouse and click once to set the orientation.
-
-.. image:: /_static/ez_map/positioning_localization_map.png
-   :alt:  EZ-Map - positioning the robot
-   :align: center
-   :width: 400px
-
-|
-
-When the red dots are roughly aligned with the walls, release the robot and the system will attempt to localize it. 
-As soon as the robot moves, it should snap to the map and confirm its position.
-
-.. image:: /_static/ez_map/localized_map.png
-   :alt: EZ-Map - correctly localized map
-   :align: center
-   :width: 600px
-
-|
-
-.. **VIDEO CONTENT INCOMING**
-
-Routes
-######
-
-
-Clicking the route management icon (|route_management_icon|) opens the route menu, where you can select, add, or delete routes.
-
-.. image:: /_static/ez_map/route_menu.png
-   :alt: EZ-Map - route menu
-   :align: center
-   :width: 800px
-
-|
-
-.. note::
-
-   Routes are automatically saved along with a map. 
-   If the map isn't saved, the route changes will be discarded on shutdown. 
-   If you are using an existing map, the routes will auto-save to the map location.
-
-
-Creating a route
-----------------
-
-Double-tap anywhere on the map to add a new goal or, if no routes exist, to create the first one.
-Routes not currently selected on the same map are shown greyed out.
-
-.. image:: /_static/ez_map/route_creation.png
-   :alt: EZ-Map - route creation
-   :align: center
-   :width: 600px
-
-|
-
-After creating and selecting a route, you can double-click/tap on the map to add or remove goals.
-Double-tapping on a line between goals inserts a new one, and goals can be dragged to adjust their positons.
-
-**VIDEO CONTENT INCOMING**
-
-Robot Movement
---------------
-
-Once the route is set, press forward (|route_drive_forward_icon|) or backward (|route_drive_backward_icon|) button to move the robot along the route,
-opposite to the drawn arrows in the UI. 
-The robot will first go to the nearest goal, then follow the route to the last point, stopping unless the route is a loop, in which case it continues until manually stopped.
-
-While the robot is moving, the forward/backward button changes to a stop icon (|route_drive_stop_icon|).
-Pressing it stops the robot and cancels the route.
-
-**VIDEO CONTENT INCOMING**
-
-Goal Actions
-------------
-
-When a route is set up, define actions for each goal by holding down the mouse or finger on the goal until the Actions menu appears.
-
-.. image:: /_static/ez_map/actions_menu.png
-   :alt: EZ-Map - actions menu
-   :align: center
-   :width: 800px
-
-|
-
-When the robot reaches a goal, it will sequentially execute the actions defined for that goal.
-
-.. image:: /_static/ez_map/goal_action_example.png
-   :alt: EZ-Map - Example of goal action setup
-   :align: center
-   :width: 800px
-
-|
-
-In the example above, the robot would:
-
-- Wait for one second
-- Set its movement speed to maximum
-- Execute a speech-to-text command (requires a speaker)
-
-**VIDEO CONTENT INCOMING**
-
-The goal's node will change color and shape to indicate that actions have been assigned to it.
-
-.. image:: /_static/ez_map/goal_action_node.png
-   :alt: EZ-Map - route with stored actions
-   :align: center
-   :width: 400px
-
-|
-
-.. note::
-
-   The command line feature lets you run custom scripts at specific points along the route or send data to other system components. 
-
-
-Looping
--------
-
-There are currently two ways to enable perpetual driving: 
-
-1. Move the first and last goal together (requires at least three goals). 
-   The route will turn purple to indicate a successful loop.
-
-
-    .. image:: /_static/ez_map/looped_route.png
-       :alt: EZ-Map - looped route 
-       :align: center
-       :width: 800px
-
-|
-
-    .. note::
-
-      When the first and last goals are joined, only the first goal's actions will be executed, since the last goal is never processed.
-   
-
-2. Create a "ping-pong" loop by setting the first and last goals to trigger the route in opposite directions using actions. 
-
-   .. image:: /_static/ez_map/ping_pong_looping.png
-         :alt: EZ-Map - ping-pong looped route 
-         :align: center
-         :width: 800px
-
-   The robot will drive the route forward, then reverse back to the start, and continue forward again.
-   Removing the "Forward" action creates a simple go-and-return behavior.
-   Additional combinations are possible by linking drive commands to other routes, allowing multiple routes to be chained together.
-
-**VIDEO CONTENT INCOMING**
-
-Locking
--------
-
-On small devices, it can be helpful to lock goal positions to prevent accidental movement while setting up actions. 
-The route management menu includes a [🔒 Lock Goal Movement] option, which locks route editing globally until it is turned off. 
-
-Initialization Triggers
-#######################
-
-The global triggers menu (|global_triggers_menu_icon|) allows you to define a sequence of actions that execute when specified conditions are met.
-These actions are similar to those assigned to individual goals but are triggered by events rather than the robot reaching a goal.
-The functionality can be enabled or disabled to conveniently conigure and reset trigger cooldowns.
-
-.. image:: /_static/ez_map/triggers_example1.png
-   :alt: EZ-Map - global triggers example 1
-   :align: center
-   :width: 800px
-
-In this example, the executed actions are:
-
-- When the robot detects ArUco marker number 3, it waits 1 second and then slows its movement.
-- If the battery drops bellow 60%, the robot stops route driving.
-
-.. note::
-
-   Triggers and actions run independently of the web application, so they continue in the background even if the browser is closed.
-
-Another example: upon detecting marker 23, the robot loads a saved map and starts a predefined route at maximum speed.
-
-.. image:: /_static/ez_map/triggers_example2.png
-   :alt: EZ-Map - global triggers example 2
-   :align: center
-   :width: 800px
-
-|
-
-This trigger setup allows you to manually drive the robot into a room so it sees the marker, at which point it takes over and runs the automated route.
-
-.. note:: 
-
-   Currently, the robot does **NOT** perform global initial localization, so it should be positioned and oriented near the map's starting point/origin for best results.
-
-.. TODO: Add the global trigger video tutorial here. 
-
-.. **Coming soon:** global trigger step-by-step video tutorial.
+   Rebooting or powering off the robot is not instant. It takes about a minute after you press the button.
 
 Next Steps
 ##########
 
-To contribute to EZ-Map or customize it for your own configuration, reach out to us at `Ubiquity Robotics support <support@ubiquityrobotics.com>`_. 
-
-.. TODO: Uncomment this when the advanced guide is out. 
-
-.. To contribute to EZ-Map or customize it for your own configurations, continue to the advanced guide:
-
-.. See :doc:`./ez_map_advanced`.
+To contribute to EZ-Map or customize it for your own setup, reach out to us at `Ubiquity Robotics support <support@ubiquityrobotics.com>`_.
