@@ -141,11 +141,25 @@ Choosing your robot
 The first time EZ-Map opens on a robot that has no robot model set yet, it asks which robot it is.
 Pick your model: **Magni Gen 6 Mini** or **Magni Gen 6 Midi** (**Magni Gen 6 Maxi** and **Robotractor** are coming soon).
 
+.. image:: /_static/ez_map/v2/welcome.png
+   :alt: EZ-Map - choose your robot
+   :align: center
+   :width: 700px
+
+|
+
 The choice is saved on the robot, in ``/etc/ubiquity/robot.yaml``, so every phone or computer that opens EZ-Map sees the same robot.
 It sets the robot drawn on the map and in the calibration preview, and the wheel settings that the robot software uses.
 
 To change it later, open **Settings → Robot** and pick another model.
 If EZ-Map then shows **Restart stack to apply**, restart the robot software in **Settings → Power → Restart Stack**.
+
+.. image:: /_static/ez_map/v2/robot_model.png
+   :alt: EZ-Map - change the robot model
+   :align: center
+   :width: 500px
+
+|
 
 Sensor positions
 ----------------
@@ -181,6 +195,14 @@ It shows the robot model, its number of wheels, and the wheel settings:
   On robots with several motor boards, there is a pair for each board.
 
 You can change the values by hand, but the easiest way is the test drive below it.
+
+.. image:: /_static/ez_map/v2/wheels_calibration.png
+   :alt: EZ-Map - wheel calibration
+   :align: center
+   :width: 550px
+
+|
+
 Clear a space in front of the robot and make a mark on the floor at a point on the robot, for example the front edge.
 
 1. **Drive straight:** set the distance (2 m by default, up to 5 m) and press **Start**.
@@ -188,6 +210,13 @@ Clear a space in front of the robot and make a mark on the floor at a point on t
    Measure how far it really drove from your mark, and how far it ended up to the side (+ left, − right), and enter both.
 2. **Turn in place:** set the number of turns (1 to 10) and the direction, and press **Start**.
    When the robot stops, enter how many degrees it is past your mark (+) or short of it (−).
+
+.. image:: /_static/ez_map/v2/wheels_test_drive.png
+   :alt: EZ-Map - test drive result
+   :align: center
+   :width: 550px
+
+|
 
 After each test, EZ-Map shows the corrected values. Press **Use these values**, then:
 
@@ -297,8 +326,8 @@ The routes of that map are loaded with it.
 
 |
 
-**Reset map** clears the current map and its routes, and starts a new map in mapping mode from where the robot is now.
-Saved maps are not deleted.
+**New map** starts a new, empty map in mapping mode from where the robot is now.
+Saved maps stay on the robot, and you can load them again any time; unsaved changes to the current map are lost.
 
 Landmarks
 ---------
@@ -336,8 +365,13 @@ When the red dots roughly line up with the walls, the robot will lock onto the m
 Map and navigation defaults
 ---------------------------
 
-Press **Defaults** to choose what the robot loads when it boots: the startup map, a default route, whether to load them on startup, and the robot's starting position on the map.
-**Use robot's current pose** fills in the position from where the robot is now.
+Press **Defaults** to choose what the robot loads when it boots:
+
+- **Load a map on startup:** turn on to load a map and start localization when the robot boots.
+- **Startup map:** a saved map, or **Last used map** (the map the robot was using when it shut down).
+- **Default route:** the route that is selected after a boot.
+- **Initial pose:** **Where it stopped** (the robot saves its position every few seconds while it drives) or **Fixed pose** on the startup map.
+  For a fixed pose, **Use robot's current pose** fills in the position from where the robot is now.
 
 .. image:: /_static/ez_map/v2/map_defaults.png
    :alt: EZ-Map - map and navigation defaults
@@ -557,8 +591,8 @@ Press **Settings** for all configuration in one place:
 - **Robot:** the robot model (see `Choosing your robot`_).
 - **Navigation:** goal lock, the T-junction collision check, and the grid driving defaults.
 - **Startup:** the map and navigation defaults (see `Map and navigation defaults`_).
-- **Camera:** image topic and video rotation.
-- **Sensors:** sensor calibration (see `Initial setup`_).
+- **Camera:** image topic, video rotation and stream quality.
+- **Sensors:** calibration of the sensors and wheels (see `Initial setup`_).
 - **Features:** turn parts of EZ-Map on or off.
 - **Power:** **Restart Stack** (restarts the robot software), **Reboot** and **Power off**.
 
