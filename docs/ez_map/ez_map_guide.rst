@@ -1,7 +1,7 @@
 EZ-Map Guide
 ============
 
-This guide walks through every part of EZ-Map: connecting to it, driving the robot, building and saving maps, creating routes, and automating the robot with goal actions and triggers.
+This guide follows EZ-Map in the order you use it: connect to the robot, choose your robot model, get to know the screen, set up the sensors and wheels, then drive, map, create routes and automate the robot.
 
 .. note::
 
@@ -57,6 +57,32 @@ Alternatively, you can use the robot's hostname (where ``XXXX`` is your robot's 
 
    If the robot loses your local Wi-Fi and can't reconnect after 3 attempts, it switches back to its own Wi-Fi (``UbiquityRobotXXXX``).
    If EZ-Map stops responding on your local network, connect to the robot's Wi-Fi and open ``http://192.168.0.1/``.
+
+Choosing your robot
+###################
+
+The first time EZ-Map opens on a robot that has no robot model set yet, it asks which robot it is.
+Pick your model: **Magni Gen 6 Mini** or **Magni Gen 6 Midi** (**Magni Gen 6 Maxi** and **Robotractor** are coming soon).
+
+.. image:: /_static/ez_map/v2/welcome.png
+   :alt: EZ-Map - choose your robot
+   :align: center
+   :width: 700px
+
+|
+
+The choice is saved on the robot, in ``/etc/ubiquity/robot.yaml``, so every phone or computer that opens EZ-Map sees the same robot.
+It sets the robot drawn on the map and in the calibration preview, and the wheel settings that the robot software uses.
+
+To change it later, open **Settings → Robot** and pick another model.
+If EZ-Map then shows **Restart stack to apply**, restart the robot software in **Settings → Power → Restart Stack**.
+
+.. image:: /_static/ez_map/v2/robot_model.png
+   :alt: EZ-Map - change the robot model
+   :align: center
+   :width: 500px
+
+|
 
 The interface
 #############
@@ -135,32 +161,6 @@ Initial setup
    Do this at least once on every robot, the first time you use the LiDAR, and again after flashing a fresh image.
    The robot keeps the settings on every boot after that.
 
-Choosing your robot
--------------------
-
-The first time EZ-Map opens on a robot that has no robot model set yet, it asks which robot it is.
-Pick your model: **Magni Gen 6 Mini** or **Magni Gen 6 Midi** (**Magni Gen 6 Maxi** and **Robotractor** are coming soon).
-
-.. image:: /_static/ez_map/v2/welcome.png
-   :alt: EZ-Map - choose your robot
-   :align: center
-   :width: 700px
-
-|
-
-The choice is saved on the robot, in ``/etc/ubiquity/robot.yaml``, so every phone or computer that opens EZ-Map sees the same robot.
-It sets the robot drawn on the map and in the calibration preview, and the wheel settings that the robot software uses.
-
-To change it later, open **Settings → Robot** and pick another model.
-If EZ-Map then shows **Restart stack to apply**, restart the robot software in **Settings → Power → Restart Stack**.
-
-.. image:: /_static/ez_map/v2/robot_model.png
-   :alt: EZ-Map - change the robot model
-   :align: center
-   :width: 500px
-
-|
-
 Sensor positions
 ----------------
 
@@ -234,6 +234,32 @@ The longer the run, the smaller the effect of measuring errors, so use 2 to 3 m 
 .. warning::
 
    Stay next to the robot during a test drive. It stops by itself for obstacles in front of it (when the LiDAR is working), when the E-Stop is pressed, and when EZ-Map is closed or loses the connection, and **Stop** ends the test at any time.
+
+Safety
+######
+
+Before you drive the robot, know how it stops and how you stop it.
+
+Emergency stop (E-Stop)
+-----------------------
+
+When the E-Stop button on the robot is pressed, the motors lose power, and EZ-Map shows a red banner and **E-Stop pressed** in the status bar.
+
+.. image:: /_static/ez_map/v2/estop_banner.png
+   :alt: EZ-Map - E-Stop warning
+   :align: center
+   :width: 800px
+
+|
+
+To drive again, release the E-Stop button: on most robot models, turn it until it pops out.
+EZ-Map confirms when the robot can drive again.
+
+Collision stops
+---------------
+
+The robot stops by itself when there is an obstacle in its way, and EZ-Map shows why it stopped.
+From there you can close the message, steer around the obstacle by hand (**Manual obstacle avoid**), or stop the route (**Stop robot and close**).
 
 Driving the robot
 #################
@@ -362,24 +388,6 @@ To give the robot a good starting point:
 
 When the red dots roughly line up with the walls, the robot will lock onto the map as soon as it starts moving.
 
-Map and navigation defaults
----------------------------
-
-Press **Defaults** to choose what the robot loads when it boots:
-
-- **Load a map on startup:** turn on to load a map and start localization when the robot boots.
-- **Startup map:** a saved map, or **Last used map** (the map the robot was using when it shut down).
-- **Default route:** the route that is selected after a boot.
-- **Initial pose:** **Where it stopped** (the robot saves its position every few seconds while it drives) or **Fixed pose** on the startup map.
-  For a fixed pose, **Use robot's current pose** fills in the position from where the robot is now.
-
-.. image:: /_static/ez_map/v2/map_defaults.png
-   :alt: EZ-Map - map and navigation defaults
-   :align: center
-   :width: 550px
-
-|
-
 Routes
 ######
 
@@ -502,8 +510,38 @@ Grid driving routes are marked **GD** in the route list.
 
 The lane spacing, the distance kept from walls and the routing algorithm are set in **Settings → Navigation → Grid driving defaults**.
 
+T-junction collision check
+--------------------------
+
+When the robot turns right on a marker, it also stops if something is on its left, since another robot could be coming from the main route.
+In corridors that turn right, the wall on the left can trigger this check.
+Turn it off in **Settings → Navigation → T-Junction collision check**. The setting is kept after a reboot.
+
+Automation
+##########
+
+EZ-Map can start the robot's work by itself: load a map and select a route when the robot boots, and run actions when a condition is met.
+
+Map and navigation defaults
+---------------------------
+
+Press **Defaults** to choose what the robot loads when it boots:
+
+- **Load a map on startup:** turn on to load a map and start localization when the robot boots.
+- **Startup map:** a saved map, or **Last used map** (the map the robot was using when it shut down).
+- **Default route:** the route that is selected after a boot.
+- **Initial pose:** **Where it stopped** (the robot saves its position every few seconds while it drives) or **Fixed pose** on the startup map.
+  For a fixed pose, **Use robot's current pose** fills in the position from where the robot is now.
+
+.. image:: /_static/ez_map/v2/map_defaults.png
+   :alt: EZ-Map - map and navigation defaults
+   :align: center
+   :width: 550px
+
+|
+
 Initialization triggers
-#######################
+-----------------------
 
 Press **Triggers** to set up actions that run by themselves when a condition is met, instead of when the robot reaches a goal.
 
@@ -536,37 +574,6 @@ Some examples:
 
    The robot does **not** find its position on a loaded map by itself.
    Start it near the map's starting point, or set its position as described in `Localizing on a loaded map`_.
-
-Safety
-######
-
-Collision stops
----------------
-
-The robot stops by itself when there is an obstacle in its way, and EZ-Map shows why it stopped.
-From there you can close the message, steer around the obstacle by hand (**Manual obstacle avoid**), or stop the route (**Stop robot and close**).
-
-T-junction collision check
---------------------------
-
-When the robot turns right on a marker, it also stops if something is on its left, since another robot could be coming from the main route.
-In corridors that turn right, the wall on the left can trigger this check.
-Turn it off in **Settings → Navigation → T-Junction collision check**. The setting is kept after a reboot.
-
-Emergency stop (E-Stop)
------------------------
-
-When the E-Stop button on the robot is pressed, the motors lose power, and EZ-Map shows a red banner and **E-Stop pressed** in the status bar.
-
-.. image:: /_static/ez_map/v2/estop_banner.png
-   :alt: EZ-Map - E-Stop warning
-   :align: center
-   :width: 800px
-
-|
-
-To drive again, release the E-Stop button: on most robot models, turn it until it pops out.
-EZ-Map confirms when the robot can drive again.
 
 Recording data (Rosbag)
 #######################
