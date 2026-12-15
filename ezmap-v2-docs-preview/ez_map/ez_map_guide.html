@@ -1,0 +1,773 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EZ-Map Guide &mdash; Ubiquity Robotics Documentation 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=946d5f4a" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=96017b54"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../_static/custom.js?v=57b5b994"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Introduction to OdinFleet" href="../odin_fleet/odin_fleet_intro.html" />
+    <link rel="prev" title="Introduction to EZ-Map" href="ez_map_intro.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Ubiquity Robotics Documentation
+              <img src="../_static/UbiquityRobotics_Logo_Full_White.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Magni 6 Model Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/magni6_mini.html">Magni 6 Mini</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../models/magni6_midi.html">Magni 6 Midi</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Waiting for Your Robot</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../requirements/waiting_for_robot.html">Waiting for Your Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements/batteries.html">Batteries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements/workstation.html">Setting up your Workstation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements/simulation.html">Magni Robot Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements/images.html">Magni 6 Images</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Unboxing Your Model</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../unboxing/unboxing_mini.html">Unboxing and Setting Up the Magni 6 Mini</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unboxing/unboxing_midi.html">Unboxing Magni 6 MIDI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Driving the Robot</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../driving/connecting.html">Connecting to the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driving/teleop.html">Driving the robot using Terminal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driving/ez_map_simple_drive.html">Driving the robot through EZ-Map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driving/shutdown.html">Shutting Down the Robot</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">EZ-Map</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ez_map_intro.html">Introduction to EZ-Map</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">EZ-Map Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#connecting-to-ez-map">Connecting to EZ-Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choosing-your-robot">Choosing your robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-interface">The interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#status-and-system-details">Status and system details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#battery">Battery</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#initial-setup">Initial setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#sensor-positions">Sensor positions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#wheel-calibration">Wheel calibration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#safety">Safety</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#emergency-stop-e-stop">Emergency stop (E-Stop)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#collision-stops">Collision stops</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#driving-the-robot">Driving the robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#camera">Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mapping">Mapping</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#map-menu">Map menu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#saving-and-loading-maps">Saving and loading maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#landmarks">Landmarks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#localizing-on-a-loaded-map">Localizing on a loaded map</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#routes">Routes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-a-route">Creating a route</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driving-a-route">Driving a route</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#goal-actions">Goal actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#looping">Looping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#grid-driving-routes">Grid driving routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#t-junction-collision-check">T-junction collision check</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#automation">Automation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#map-and-navigation-defaults">Map and navigation defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#initialization-triggers">Initialization triggers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#recording-data-rosbag">Recording data (Rosbag)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#updating-ez-map">Updating EZ-Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#next-steps">Next Steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">OdinFleet</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../odin_fleet/odin_fleet_intro.html">Introduction to OdinFleet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../odin_fleet/odin_fleet_guide.html">OdinFleet Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Let's get Technical</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/hardware/lidars.html">LiDAR Sensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/hardware/rpi.html">Raspberry Pi 5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/hardware/pi_camera.html">Pi Camera 3 Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/hardware/motor_parameters.html">Configuring Motor Parameters</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting_tips.html">Quick Troubleshooting Tips</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Ubiquity Robotics Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">EZ-Map Guide</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/UbiquityRobotics/learn2/blob/ezmap-v2-docs-preview/docs/ez_map/ez_map_guide.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ez-map-guide">
+<h1>EZ-Map Guide<a class="headerlink" href="#ez-map-guide" title="Link to this heading"></a></h1>
+<p>This guide follows EZ-Map in the order you use it: connect to the robot, choose your robot model, get to know the screen, set up the sensors and wheels, then drive, map, create routes and automate the robot.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The screenshots on this page come from the EZ-Map simulator, so the map is a simple test room.
+On a real robot the map shows your own surroundings, and the camera window shows the robot’s live video.</p>
+</div>
+<section id="connecting-to-ez-map">
+<h2>Connecting to EZ-Map<a class="headerlink" href="#connecting-to-ez-map" title="Link to this heading"></a></h2>
+<p>To start using EZ-Map, first connect to the robot.
+See <a class="reference internal" href="../driving/connecting.html"><span class="doc">Connecting to the Robot</span></a> for details.
+Write down the robot’s IP, since you will use it to open EZ-Map.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>EZ-Map works on phones, tablets and computers.
+Phones and tablets are the most convenient, since you can walk next to the robot while you control it.
+Any device with a modern browser works.</p>
+</div>
+<p>EZ-Map is available on the following address:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>http://&lt;ROBOT-IP&gt;/
+</pre></div>
+</div>
+<p>Alternatively, you can use the robot’s hostname (where <code class="docutils literal notranslate"><span class="pre">XXXX</span></code> is your robot’s unique ID):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>http://ubiquityrobotXXXX.local/
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This <code class="docutils literal notranslate"><span class="pre">ROBOT-IP</span></code> is the same IP that you used to connect to the robot.
+The hostname may or may not work, depending on your network’s DNS or mDNS configuration.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p><strong>CHECK YOUR BROWSER ADDRESS BAR!</strong></p>
+<p>Modern browsers (like Chrome or Safari) often switch to an <code class="docutils literal notranslate"><span class="pre">https://</span></code> connection automatically.
+EZ-Map <strong>requires</strong> <code class="docutils literal notranslate"><span class="pre">http://</span></code>. If the page does not load, or you see a “Connection Refused” error, change <code class="docutils literal notranslate"><span class="pre">https://</span></code> back to <code class="docutils literal notranslate"><span class="pre">http://</span></code> in the address bar.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you are connected to the robot’s own Wi-Fi, you will <strong>not</strong> have internet access.
+If your phone also has mobile data turned on, turn it off while using EZ-Map, because phones do not send traffic through a Wi-Fi network without internet by default.
+To use the robot and the internet at the same time, connect the robot to your local network instead.</p>
+<p>See <a class="reference internal" href="../driving/connecting.html"><span class="doc">Connecting to the Robot</span></a> for details.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If the robot loses your local Wi-Fi and can’t reconnect after 3 attempts, it switches back to its own Wi-Fi (<code class="docutils literal notranslate"><span class="pre">UbiquityRobotXXXX</span></code>).
+If EZ-Map stops responding on your local network, connect to the robot’s Wi-Fi and open <code class="docutils literal notranslate"><span class="pre">http://192.168.0.1/</span></code>.</p>
+</div>
+</section>
+<section id="choosing-your-robot">
+<h2>Choosing your robot<a class="headerlink" href="#choosing-your-robot" title="Link to this heading"></a></h2>
+<p>The first time EZ-Map opens on a robot that has no robot model set yet, it asks which robot it is.
+Pick your model: <strong>Magni Gen 6 Mini</strong> or <strong>Magni Gen 6 Midi</strong> (<strong>Magni Gen 6 Maxi</strong> and <strong>Robotractor</strong> are coming soon).</p>
+<a class="reference internal image-reference" href="../_images/welcome.png"><img alt="EZ-Map - choose your robot" class="align-center" src="../_images/welcome.png" style="width: 700px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>The choice is saved on the robot, in <code class="docutils literal notranslate"><span class="pre">/etc/ubiquity/robot.yaml</span></code>, so every phone or computer that opens EZ-Map sees the same robot.
+It sets the robot drawn on the map and in the calibration preview, and the wheel settings that the robot software uses.</p>
+<p>To change it later, open <strong>Settings → Robot</strong> and pick another model.
+If EZ-Map then shows <strong>Restart stack to apply</strong>, restart the robot software in <strong>Settings → Power → Restart Stack</strong>.</p>
+<a class="reference internal image-reference" href="../_images/robot_model.png"><img alt="EZ-Map - change the robot model" class="align-center" src="../_images/robot_model.png" style="width: 500px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="the-interface">
+<h2>The interface<a class="headerlink" href="#the-interface" title="Link to this heading"></a></h2>
+<p>EZ-Map opens on the map of the robot’s surroundings.
+On a computer or tablet, the buttons are on both sides of the screen:</p>
+<a class="reference internal image-reference" href="../_images/overview_desktop.png"><img alt="EZ-Map on a computer screen" class="align-center" src="../_images/overview_desktop.png" style="width: 800px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul class="simple">
+<li><p><strong>Left side:</strong> Battery, Calibrate, Camera, Snapshot, and Keyboard (or Joystick on touch screens).</p></li>
+<li><p><strong>Right side:</strong> Video View, Settings, Rosbag, Defaults and Firmware (the firmware updater, coming soon).</p></li>
+<li><p><strong>Top left:</strong> the status bar. It shows whether EZ-Map is connected, whether the system is OK, whether the map is saved, and whether the robot is mapping or localizing.</p></li>
+<li><p><strong>Top right, next to the map:</strong> the Map, Routes and Triggers buttons.</p></li>
+<li><p><strong>Bottom:</strong> the route controls in the middle, and the zoom buttons on the right (zoom in, zoom out, fit the whole map, center on the robot).</p></li>
+</ul>
+<p>On a phone held upright, the same buttons move to a bar at the bottom of the screen:</p>
+<a class="reference internal image-reference" href="../_images/overview_phone.png"><img alt="EZ-Map on a phone in portrait mode" class="align-center" src="../_images/overview_phone.png" style="width: 300px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<section id="status-and-system-details">
+<h3>Status and system details<a class="headerlink" href="#status-and-system-details" title="Link to this heading"></a></h3>
+<p>Press the status bar to open the system details: motors, LiDAR, odometry, localization, map size, unsaved map changes, camera, and the robot’s CPU and memory use.
+A green dot means that part is working; yellow and red point to what needs attention.</p>
+<a class="reference internal image-reference" href="../_images/status_details.png"><img alt="EZ-Map - system details" class="align-center" src="../_images/status_details.png" style="width: 450px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the map stays empty after start-up, open the system details.
+They show what is missing, for example no data from the motors (the motor controller is not running yet) or no LiDAR points (the LiDAR is disconnected or not configured).
+Wait a minute after the robot boots, or move the robot a little so the LiDAR can collect data for the first map.</p>
+</div>
+</section>
+<section id="battery">
+<h3>Battery<a class="headerlink" href="#battery" title="Link to this heading"></a></h3>
+<p>The Battery button shows the charge level. Press it to see the charge and the battery voltage.</p>
+<a class="reference internal image-reference" href="../_images/battery.png"><img alt="EZ-Map - battery details" class="align-center" src="../_images/battery.png" style="width: 400px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>If it shows “No battery data from the motor controller yet”, the motor controller has not connected.
+Wait a few seconds. If it stays like this for more than a minute or two, something is wrong with the motor control.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Lead acid batteries should not be deep-cycled, for the best lifetime.
+Keep them between 50 and 100%; below that, voltage drops can cause system issues.</p>
+<p>See <a class="reference internal" href="../requirements/batteries.html"><span class="doc">Batteries</span></a> for details.</p>
+</div>
+</section>
+</section>
+<section id="initial-setup">
+<h2>Initial setup<a class="headerlink" href="#initial-setup" title="Link to this heading"></a></h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Do this at least once on every robot, the first time you use the LiDAR, and again after flashing a fresh image.
+The robot keeps the settings on every boot after that.</p>
+</div>
+<section id="sensor-positions">
+<h3>Sensor positions<a class="headerlink" href="#sensor-positions" title="Link to this heading"></a></h3>
+<p>Press <strong>Calibrate</strong> to tell EZ-Map where the sensors are mounted on the robot.
+There is a tab for each sensor (LiDAR, Camera and GPS), and one for the wheels (see <a class="reference internal" href="#wheel-calibration">Wheel calibration</a>).
+For each one, set the offset from the center of the robot (forward, left, up, in meters) and its rotation (roll, pitch, yaw).
+The preview shows the sensor on the robot from the top and from the side, and the map updates live while you change the values.</p>
+<a class="reference internal image-reference" href="../_images/calibration.png"><img alt="EZ-Map - sensor calibration" class="align-center" src="../_images/calibration.png" style="width: 600px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Press <strong>Save</strong> to store the values. The robot software restarts to apply them, which takes a short while.
+<strong>Revert</strong> goes back to the saved values.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This step is essential: with wrong sensor positions, the map and the robot’s position on it will be wrong.</p>
+</div>
+</section>
+<section id="wheel-calibration">
+<h3>Wheel calibration<a class="headerlink" href="#wheel-calibration" title="Link to this heading"></a></h3>
+<p>If the robot drives a little too far or too short, curves when it should drive straight, or turns too much or too little, calibrate its wheels.
+Press <strong>Calibrate</strong> and open the <strong>Wheels</strong> tab.
+It shows the robot model, its number of wheels, and the wheel settings:</p>
+<ul class="simple">
+<li><p><strong>Wheel radius</strong> and <strong>Track width</strong> (the distance between the left and right wheels).</p></li>
+<li><p><strong>Left wheel radius</strong> and <strong>Right wheel radius</strong>: small corrections (around 1.0) for a robot that curves when it should drive straight.
+On robots with several motor boards, there is a pair for each board.</p></li>
+</ul>
+<p>You can change the values by hand, but the easiest way is the test drive below it.</p>
+<a class="reference internal image-reference" href="../_images/wheels_calibration.png"><img alt="EZ-Map - wheel calibration" class="align-center" src="../_images/wheels_calibration.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Clear a space in front of the robot and make a mark on the floor at a point on the robot, for example the front edge.</p>
+<ol class="arabic simple">
+<li><p><strong>Drive straight:</strong> set the distance (2 m by default, up to 5 m) and press <strong>Start</strong>.
+The robot drives slowly forward and stops by itself.
+Measure how far it really drove from your mark, and how far it ended up to the side (+ left, − right), and enter both.</p></li>
+<li><p><strong>Turn in place:</strong> set the number of turns (1 to 10) and the direction, and press <strong>Start</strong>.
+When the robot stops, enter how many degrees it is past your mark (+) or short of it (−).</p></li>
+</ol>
+<a class="reference internal image-reference" href="../_images/wheels_test_drive.png"><img alt="EZ-Map - test drive result" class="align-center" src="../_images/wheels_test_drive.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>After each test, EZ-Map shows the corrected values. Press <strong>Use these values</strong>, then:</p>
+<ul class="simple">
+<li><p><strong>Apply</strong> on Gen 6 robots. The values go straight to the motor board; keep the robot powered on for about 6 seconds while it stores them.</p></li>
+<li><p><strong>Save &amp; Restart</strong> on Gen 5 robots. The robot software restarts to use them.</p></li>
+</ul>
+<p>Do the straight test first and use its values, then the turn test.
+The longer the run, the smaller the effect of measuring errors, so use 2 to 3 m if you have the space.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On robots with several motor boards (4WD and 6WD), turning in place is dominated by the tyres sliding sideways, so it can’t calibrate the track width.
+There, use only the straight test and keep the measured track width.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Stay next to the robot during a test drive. It stops by itself for obstacles in front of it (when the LiDAR is working), when the E-Stop is pressed, and when EZ-Map is closed or loses the connection, and <strong>Stop</strong> ends the test at any time.</p>
+</div>
+</section>
+</section>
+<section id="safety">
+<h2>Safety<a class="headerlink" href="#safety" title="Link to this heading"></a></h2>
+<p>Before you drive the robot, know how it stops and how you stop it.</p>
+<section id="emergency-stop-e-stop">
+<h3>Emergency stop (E-Stop)<a class="headerlink" href="#emergency-stop-e-stop" title="Link to this heading"></a></h3>
+<p>When the E-Stop button on the robot is pressed, the motors lose power, and EZ-Map shows a red banner and <strong>E-Stop pressed</strong> in the status bar.</p>
+<a class="reference internal image-reference" href="../_images/estop_banner.png"><img alt="EZ-Map - E-Stop warning" class="align-center" src="../_images/estop_banner.png" style="width: 800px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>To drive again, release the E-Stop button: on most robot models, turn it until it pops out.
+EZ-Map confirms when the robot can drive again.</p>
+</section>
+<section id="collision-stops">
+<h3>Collision stops<a class="headerlink" href="#collision-stops" title="Link to this heading"></a></h3>
+<p>The robot stops by itself when there is an obstacle in its way, and EZ-Map shows why it stopped.
+From there you can close the message, steer around the obstacle by hand (<strong>Manual obstacle avoid</strong>), or stop the route (<strong>Stop robot and close</strong>).</p>
+</section>
+</section>
+<section id="driving-the-robot">
+<h2>Driving the robot<a class="headerlink" href="#driving-the-robot" title="Link to this heading"></a></h2>
+<p>On a computer, the Keyboard panel opens on the map.
+Drive with the keys shown on the buttons, or click the buttons:</p>
+<ul class="simple">
+<li><p><strong>Gaming</strong> layout: <code class="docutils literal notranslate"><span class="pre">W</span></code> forward, <code class="docutils literal notranslate"><span class="pre">X</span></code> backward, <code class="docutils literal notranslate"><span class="pre">A</span></code> / <code class="docutils literal notranslate"><span class="pre">D</span></code> turn, <code class="docutils literal notranslate"><span class="pre">Q</span></code> / <code class="docutils literal notranslate"><span class="pre">E</span></code> / <code class="docutils literal notranslate"><span class="pre">Y</span></code> / <code class="docutils literal notranslate"><span class="pre">C</span></code> diagonals, <code class="docutils literal notranslate"><span class="pre">S</span></code> stop.</p></li>
+<li><p><strong>Teleop</strong> layout: <code class="docutils literal notranslate"><span class="pre">I</span></code> forward, <code class="docutils literal notranslate"><span class="pre">,</span></code> backward, <code class="docutils literal notranslate"><span class="pre">J</span></code> / <code class="docutils literal notranslate"><span class="pre">L</span></code> turn, <code class="docutils literal notranslate"><span class="pre">U</span></code> / <code class="docutils literal notranslate"><span class="pre">O</span></code> / <code class="docutils literal notranslate"><span class="pre">M</span></code> / <code class="docutils literal notranslate"><span class="pre">.</span></code> diagonals, <code class="docutils literal notranslate"><span class="pre">K</span></code> stop.</p></li>
+<li><p>The arrow keys and the space bar (stop) work in both layouts.</p></li>
+</ul>
+<p>The <strong>Linear</strong> and <strong>Angular</strong> sliders set the driving and turning speed.
+Hide the panel with the <strong>–</strong> button, and bring it back with <strong>Keyboard</strong> on the left side.</p>
+<p>On phones and tablets, a joystick appears instead.
+Drag the joystick in the direction you want to drive; the slider under it sets the speed.
+Hide it with <strong>–</strong>, and bring it back with <strong>Joystick</strong>.</p>
+<a class="reference internal image-reference" href="../_images/overview_phone_landscape.png"><img alt="EZ-Map joystick on a phone in landscape mode" class="align-center" src="../_images/overview_phone_landscape.png" style="width: 600px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Both the keyboard panel and the joystick can be dragged anywhere on the screen.</p>
+<p>See <a class="reference internal" href="../driving/ez_map_simple_drive.html"><span class="doc">Driving the robot through EZ-Map</span></a> for a short driving walkthrough.</p>
+</section>
+<section id="camera">
+<h2>Camera<a class="headerlink" href="#camera" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Camera</strong> opens a small camera window over the map. Drag it anywhere on the screen; double-click it to put it back in its corner.
+The gear in its title bar opens the camera settings.</p></li>
+<li><p><strong>Video View</strong> shows the camera full screen. Press it again to go back to the map.</p></li>
+<li><p><strong>Snapshot</strong> saves a picture from the camera to your device.</p></li>
+</ul>
+<p>In <strong>Settings → Camera</strong> you can pick the image topic and rotate the video by 0°, 90°, 180° or 270°.
+The rotation is stored on the robot, so every device sees the video the same way.</p>
+</section>
+<section id="mapping">
+<h2>Mapping<a class="headerlink" href="#mapping" title="Link to this heading"></a></h2>
+<section id="map-menu">
+<h3>Map menu<a class="headerlink" href="#map-menu" title="Link to this heading"></a></h3>
+<p>Press <strong>Map</strong> to open the map menu.</p>
+<a class="reference internal image-reference" href="../_images/map_menu.png"><img alt="EZ-Map - map menu" class="align-center" src="../_images/map_menu.png" style="width: 400px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>The robot’s mapping software works in two modes, which you switch at the top of the menu:</p>
+<ol class="arabic simple">
+<li><p><strong>Mapping</strong> (SLAM, Simultaneous Localization and Mapping): the robot builds or extends a map of its surroundings while tracking where it is on that map.
+Use it in a new place, or to extend an existing map.</p></li>
+<li><p><strong>Localize</strong>: the robot uses a fixed, saved map, and only works out where it is by matching what the LiDAR sees to the map.
+Loading a saved map switches to this mode automatically, so the map stays as it is.</p></li>
+</ol>
+<p>The status bar always shows the current mode.</p>
+</section>
+<section id="saving-and-loading-maps">
+<h3>Saving and loading maps<a class="headerlink" href="#saving-and-loading-maps" title="Link to this heading"></a></h3>
+<p><strong>Save map…</strong> saves the current map. Type a new name, or pick an existing map to overwrite it.</p>
+<a class="reference internal image-reference" href="../_images/save_map.png"><img alt="EZ-Map - save map" class="align-center" src="../_images/save_map.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Maps are not saved automatically.
+While the map has unsaved changes, the status bar shows <strong>Unsaved map</strong>. Save it again to keep the changes.</p>
+</div>
+<p><strong>Load map…</strong> lists the saved maps. Select one and press <strong>Load selected</strong>.
+The routes of that map are loaded with it.</p>
+<a class="reference internal image-reference" href="../_images/load_map.png"><img alt="EZ-Map - load map" class="align-center" src="../_images/load_map.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p><strong>New map</strong> starts a new, empty map in mapping mode from where the robot is now.
+Saved maps stay on the robot, and you can load them again any time; unsaved changes to the current map are lost.</p>
+</section>
+<section id="landmarks">
+<h3>Landmarks<a class="headerlink" href="#landmarks" title="Link to this heading"></a></h3>
+<p>The mapping software also uses landmarks to locate the robot more accurately.
+Landmarks are ArUco markers: print them and place them where the camera can see them.
+Once a marker is detected accurately enough, it is added to the map and shown on it like this:</p>
+<a class="reference internal image-reference" href="../_images/landmark.png"><img alt="EZ-Map - marker on the map" class="align-center" src="../_images/landmark.png" style="width: 100px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>The small dots around the robot show where the software thinks the robot could be; the closer together they are, the more certain it is.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For correct marker positions, the camera position must be set in <strong>Calibrate</strong> (see <a class="reference internal" href="#initial-setup">Initial setup</a>).</p>
+</div>
+</section>
+<section id="localizing-on-a-loaded-map">
+<h3>Localizing on a loaded map<a class="headerlink" href="#localizing-on-a-loaded-map" title="Link to this heading"></a></h3>
+<p>When you load a map, the robot may not be where it was when the map was made, so it can appear in the wrong place.
+The red dots are what the LiDAR sees right now; when the robot is placed correctly, they line up with the black walls of the map.</p>
+<p>To give the robot a good starting point:</p>
+<ol class="arabic simple">
+<li><p>Press on the robot on the map and drag it to where it really is, then release.</p></li>
+<li><p>Point in the direction the robot is facing, then tap (or click) to set it.</p></li>
+</ol>
+<p>When the red dots roughly line up with the walls, the robot will lock onto the map as soon as it starts moving.</p>
+</section>
+</section>
+<section id="routes">
+<h2>Routes<a class="headerlink" href="#routes" title="Link to this heading"></a></h2>
+<p>Press <strong>Routes</strong> to open route management, where you create, select and delete routes.</p>
+<a class="reference internal image-reference" href="../_images/routes_menu.png"><img alt="EZ-Map - route management" class="align-center" src="../_images/routes_menu.png" style="width: 600px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Routes belong to a map and are saved and loaded together with it.
+If the map isn’t saved, route changes are lost when the robot shuts down.</p>
+</div>
+<section id="creating-a-route">
+<h3>Creating a route<a class="headerlink" href="#creating-a-route" title="Link to this heading"></a></h3>
+<p>Press <strong>New route</strong>, enter a name, and press <strong>Create</strong>.
+(If the map has no routes yet, double-tapping the map also starts a new one.)
+Then edit the route on the map:</p>
+<ul class="simple">
+<li><p><strong>Double-tap</strong> (or double-click) an empty spot to add a goal at the end of the route.</p></li>
+<li><p><strong>Double-tap a line</strong> between two goals to insert a goal there.</p></li>
+<li><p><strong>Double-tap a goal</strong> to delete it.</p></li>
+<li><p><strong>Drag a goal</strong> to move it.</p></li>
+<li><p><strong>Undo</strong>, above the route controls, takes back the last change.</p></li>
+</ul>
+<p>The arrows on the goals show the direction the robot drives.
+Routes that are not selected are shown greyed out.</p>
+<a class="reference internal image-reference" href="../_images/route_goals.png"><img alt="EZ-Map - route with goals" class="align-center" src="../_images/route_goals.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To stop goals from being moved by accident, especially on small screens, turn on <strong>Lock goal movement</strong> in route management (or <strong>Goal lock</strong> in <strong>Settings → Navigation</strong>).
+Turn it off again to edit the route.</p>
+</div>
+</section>
+<section id="driving-a-route">
+<h3>Driving a route<a class="headerlink" href="#driving-a-route" title="Link to this heading"></a></h3>
+<p>The route controls at the bottom of the screen show the selected route and its state.</p>
+<ul class="simple">
+<li><p><strong>Play</strong> drives the route forward, in the direction of the arrows.</p></li>
+<li><p><strong>Rewind</strong> drives the route backward.</p></li>
+</ul>
+<p>The robot first goes to the nearest goal, then follows the route to the last goal and stops there, unless the route is a loop.
+While the robot drives, the button turns into a red <strong>stop</strong> button; press it to stop the robot and cancel the route.</p>
+<a class="reference internal image-reference" href="../_images/route_driving.png"><img alt="EZ-Map - robot driving a route" class="align-center" src="../_images/route_driving.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="goal-actions">
+<h3>Goal actions<a class="headerlink" href="#goal-actions" title="Link to this heading"></a></h3>
+<p>Each goal can have actions that the robot runs when it reaches it.
+Press and hold a goal for about a second to open its actions, then press <strong>Add action</strong>.</p>
+<a class="reference internal image-reference" href="../_images/goal_actions.png"><img alt="EZ-Map - goal actions" class="align-center" src="../_images/goal_actions.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>The robot runs the actions one after another:</p>
+<ul class="simple">
+<li><p><strong>Wait for Continue:</strong> stops until someone presses <strong>Continue</strong> on the banner that appears in EZ-Map.</p></li>
+<li><p><strong>Wait:</strong> waits the given number of seconds.</p></li>
+<li><p><strong>Rotate:</strong> turns to face forward, left, right or backwards.</p></li>
+<li><p><strong>Set Speed:</strong> sets the driving speed (m/s) from this goal on.</p></li>
+<li><p><strong>Run Bash Command:</strong> runs a command on the robot, for example your own script, or sends data to other parts of the system.</p></li>
+<li><p><strong>Drive - Forwards / Drive - Backwards:</strong> starts a route (this one or another) in that direction.</p></li>
+</ul>
+<p>In the example above, the robot waits 5 seconds at the goal, then continues at 0.3 m/s.
+Goals with actions get a different icon on the map.</p>
+</section>
+<section id="looping">
+<h3>Looping<a class="headerlink" href="#looping" title="Link to this heading"></a></h3>
+<p>There are two ways to make the robot drive continuously:</p>
+<ol class="arabic">
+<li><p><strong>Closed loop:</strong> drag the last goal onto the first one (the route needs at least three goals); it snaps into place.
+The route turns purple, and the route controls show <strong>loop</strong>.
+The robot then drives the route until you stop it.</p>
+<a class="reference internal image-reference" href="../_images/route_loop.png"><img alt="EZ-Map - looped route" class="align-center" src="../_images/route_loop.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In a closed loop, the first and last goal are the same goal, so only the first goal’s actions run there.</p>
+</div>
+</li>
+<li><p><strong>Ping-pong:</strong> give the last goal the action <strong>Drive - Backwards</strong> and the first goal <strong>Drive - Forwards</strong>.
+The robot drives the route forward, back to the start, and forward again.
+Leave out the first goal’s action for a single there-and-back trip.
+You can also start other routes from these actions to chain several routes together.</p></li>
+</ol>
+</section>
+<section id="grid-driving-routes">
+<h3>Grid driving routes<a class="headerlink" href="#grid-driving-routes" title="Link to this heading"></a></h3>
+<p>A grid driving route covers an area in parallel lanes, for example to cover a whole room.
+In route management, press <strong>New grid driving route</strong>, then double-tap the corners of the area on the map (at least three), or choose <strong>Cover whole map</strong>, and press <strong>Generate route</strong>.
+Grid driving routes are marked <strong>GD</strong> in the route list.</p>
+<p>The lane spacing, the distance kept from walls and the routing algorithm are set in <strong>Settings → Navigation → Grid driving defaults</strong>.</p>
+</section>
+<section id="t-junction-collision-check">
+<h3>T-junction collision check<a class="headerlink" href="#t-junction-collision-check" title="Link to this heading"></a></h3>
+<p>When the robot turns right on a marker, it also stops if something is on its left, since another robot could be coming from the main route.
+In corridors that turn right, the wall on the left can trigger this check.
+Turn it off in <strong>Settings → Navigation → T-Junction collision check</strong>. The setting is kept after a reboot.</p>
+</section>
+</section>
+<section id="automation">
+<h2>Automation<a class="headerlink" href="#automation" title="Link to this heading"></a></h2>
+<p>EZ-Map can start the robot’s work by itself: load a map and select a route when the robot boots, and run actions when a condition is met.</p>
+<section id="map-and-navigation-defaults">
+<h3>Map and navigation defaults<a class="headerlink" href="#map-and-navigation-defaults" title="Link to this heading"></a></h3>
+<p>Press <strong>Defaults</strong> to choose what the robot loads when it boots:</p>
+<ul class="simple">
+<li><p><strong>Load a map on startup:</strong> turn on to load a map and start localization when the robot boots.</p></li>
+<li><p><strong>Startup map:</strong> a saved map, or <strong>Last used map</strong> (the map the robot was using when it shut down).</p></li>
+<li><p><strong>Default route:</strong> the route that is selected after a boot.</p></li>
+<li><p><strong>Initial pose:</strong> <strong>Where it stopped</strong> (the robot saves its position every few seconds while it drives) or <strong>Fixed pose</strong> on the startup map.
+For a fixed pose, <strong>Use robot’s current pose</strong> fills in the position from where the robot is now.</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/map_defaults.png"><img alt="EZ-Map - map and navigation defaults" class="align-center" src="../_images/map_defaults.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="initialization-triggers">
+<h3>Initialization triggers<a class="headerlink" href="#initialization-triggers" title="Link to this heading"></a></h3>
+<p>Press <strong>Triggers</strong> to set up actions that run by themselves when a condition is met, instead of when the robot reaches a goal.</p>
+<a class="reference internal image-reference" href="../_images/triggers.png"><img alt="EZ-Map - initialization triggers" class="align-center" src="../_images/triggers.png" style="width: 600px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Press <strong>Add new trigger</strong>, then choose when it runs:</p>
+<ul class="simple">
+<li><p><strong>Battery</strong> more than / less than a percentage.</p></li>
+<li><p><strong>Detected AR marker</strong> with a given marker ID.</p></li>
+</ul>
+<p>Then add the actions it runs, in order: <strong>Map - Load</strong>, <strong>Drive - Forwards</strong>, <strong>Drive - Backwards</strong>, <strong>Drive - Stop</strong>, <strong>Wait</strong>, <strong>Set Speed</strong> and <strong>Run Bash Command</strong>.
+Each trigger runs at most once every 30 seconds.
+The switch at the top turns all triggers on or off, so you can keep the list without running it.</p>
+<p>Some examples:</p>
+<ul class="simple">
+<li><p>When the battery drops below 60%, stop driving the route.</p></li>
+<li><p>When the robot sees marker 23, load a saved map and start a route. You can then drive the robot into a room by hand, and once it sees the marker it takes over and runs the route by itself.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Triggers and actions run on the robot, so they keep working when the browser is closed.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The robot does <strong>not</strong> find its position on a loaded map by itself.
+Start it near the map’s starting point, or set its position as described in <a class="reference internal" href="#localizing-on-a-loaded-map">Localizing on a loaded map</a>.</p>
+</div>
+</section>
+</section>
+<section id="recording-data-rosbag">
+<h2>Recording data (Rosbag)<a class="headerlink" href="#recording-data-rosbag" title="Link to this heading"></a></h2>
+<p>Press <strong>Rosbag</strong> to record the robot’s data (ROS topics) to a bag file on the robot.
+Choose the topics (or <strong>Defaults</strong>, <strong>All</strong>, <strong>None</strong>), optionally give the recording a name, and press record.
+While recording, the Rosbag button shows the elapsed time.
+Under <strong>Recorded bags</strong> you can download recordings to your device or delete them.</p>
+<a class="reference internal image-reference" href="../_images/rosbag.png"><img alt="EZ-Map - rosbag recording" class="align-center" src="../_images/rosbag.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Press <strong>Settings</strong> for all configuration in one place:</p>
+<ul class="simple">
+<li><p><strong>Robot:</strong> the robot model (see <a class="reference internal" href="#choosing-your-robot">Choosing your robot</a>).</p></li>
+<li><p><strong>Navigation:</strong> goal lock, the T-junction collision check, and the grid driving defaults.</p></li>
+<li><p><strong>Startup:</strong> the map and navigation defaults (see <a class="reference internal" href="#map-and-navigation-defaults">Map and navigation defaults</a>).</p></li>
+<li><p><strong>Camera:</strong> image topic, video rotation and stream quality.</p></li>
+<li><p><strong>Sensors:</strong> calibration of the sensors and wheels (see <a class="reference internal" href="#initial-setup">Initial setup</a>).</p></li>
+<li><p><strong>Features:</strong> turn parts of EZ-Map on or off.</p></li>
+<li><p><strong>Power:</strong> <strong>Restart Stack</strong> (restarts the robot software), <strong>Reboot</strong> and <strong>Power off</strong>.</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/settings.png"><img alt="EZ-Map - settings" class="align-center" src="../_images/settings.png" style="width: 550px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Rebooting or powering off the robot is not instant. It takes about a minute after you press the button.</p>
+</div>
+</section>
+<section id="updating-ez-map">
+<h2>Updating EZ-Map<a class="headerlink" href="#updating-ez-map" title="Link to this heading"></a></h2>
+<p>EZ-Map and the rest of the robot software come from the Ubiquity Robotics package repository.
+To update them, connect the robot to a network with internet access (see <a class="reference internal" href="../driving/connecting.html"><span class="doc">Connecting to the Robot</span></a>), SSH into it, and run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</pre></div>
+</div>
+<p>When the update finishes, reload EZ-Map in your browser.</p>
+<p>After flashing a fresh SD card, give the robot access to the repository once, with the user and token you received with your robot:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ubiquity-apt-activate<span class="w"> </span>--user<span class="w"> </span>&lt;USER&gt;<span class="w"> </span>--token<span class="w"> </span>&lt;TOKEN&gt;
+sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you lost your user or token, contact <a class="reference external" href="mailto:support&#37;&#52;&#48;ubiquityrobotics&#46;com">support<span>&#64;</span>ubiquityrobotics<span>&#46;</span>com</a> for a new one.</p>
+</div>
+</section>
+<section id="next-steps">
+<h2>Next Steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>To contribute to EZ-Map or customize it for your own setup, reach out to us at <a class="reference external" href="mailto:support&#37;&#52;&#48;ubiquityrobotics&#46;com">Ubiquity Robotics support</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ez_map_intro.html" class="btn btn-neutral float-left" title="Introduction to EZ-Map" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../odin_fleet/odin_fleet_intro.html" class="btn btn-neutral float-right" title="Introduction to OdinFleet" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ubiquity Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+
+
+
+<div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Docs</span>
+    v: ezmap-v2-docs-preview
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    
+    <dl>
+      <dt>Versions</dt>
+      
+       <strong> 
+        <dd><a href="https://learn2.ubiquityrobotics.com/ezmap-v2-docs-preview/">ezmap-v2-docs-preview</a></dd>
+        
+      </strong> 
+      
+      
+        <dd><a href="https://learn2.ubiquityrobotics.com/jazzy/">jazzy</a></dd>
+        
+      
+      
+        <dd><a href="https://learn2.ubiquityrobotics.com/jazzy-devel/">jazzy-devel</a></dd>
+        
+      
+    </dl>
+    
+  </div>
+</div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
