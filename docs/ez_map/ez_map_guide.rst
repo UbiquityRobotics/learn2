@@ -53,6 +53,11 @@ Alternatively, you can use the robot's hostname (where ``XXXX`` is your robot's 
 
    See :doc:`../driving/connecting` for details.
 
+.. tip::
+
+   If the robot loses your local Wi-Fi and can't reconnect after 3 attempts, it switches back to its own Wi-Fi (``UbiquityRobotXXXX``).
+   If EZ-Map stops responding on your local network, connect to the robot's Wi-Fi and open ``http://192.168.0.1/``.
+
 The interface
 #############
 
@@ -67,7 +72,7 @@ On a computer or tablet, the buttons are on both sides of the screen:
 |
 
 - **Left side:** Battery, Calibrate, Camera, Snapshot, and Keyboard (or Joystick on touch screens).
-- **Right side:** Video View, Settings, Rosbag and Defaults.
+- **Right side:** Video View, Settings, Rosbag, Defaults and Firmware (the firmware updater, coming soon).
 - **Top left:** the status bar. It shows whether EZ-Map is connected, whether the system is OK, whether the map is saved, and whether the robot is mapping or localizing.
 - **Top right, next to the map:** the Map, Routes and Triggers buttons.
 - **Bottom:** the route controls in the middle, and the zoom buttons on the right (zoom in, zoom out, fit the whole map, center on the robot).
@@ -130,8 +135,23 @@ Initial setup
    Do this at least once on every robot, the first time you use the LiDAR, and again after flashing a fresh image.
    The robot keeps the settings on every boot after that.
 
+Choosing your robot
+-------------------
+
+The first time EZ-Map opens on a robot that has no robot model set yet, it asks which robot it is.
+Pick your model: **Magni Gen 6 Mini** or **Magni Gen 6 Midi** (**Magni Gen 6 Maxi** and **Robotractor** are coming soon).
+
+The choice is saved on the robot, in ``/etc/ubiquity/robot.yaml``, so every phone or computer that opens EZ-Map sees the same robot.
+It sets the robot drawn on the map and in the calibration preview, and the wheel settings that the robot software uses.
+
+To change it later, open **Settings → Robot** and pick another model.
+If EZ-Map then shows **Restart stack to apply**, restart the robot software in **Settings → Power → Restart Stack**.
+
+Sensor positions
+----------------
+
 Press **Calibrate** to tell EZ-Map where the sensors are mounted on the robot.
-There is a tab for each sensor (LiDAR, Camera and GPS).
+There is a tab for each sensor (LiDAR, Camera and GPS), and one for the wheels (see `Wheel calibration`_).
 For each one, set the offset from the center of the robot (forward, left, up, in meters) and its rotation (roll, pitch, yaw).
 The preview shows the sensor on the robot from the top and from the side, and the map updates live while you change the values.
 
@@ -148,6 +168,43 @@ Press **Save** to store the values. The robot software restarts to apply them, w
 .. important::
 
    This step is essential: with wrong sensor positions, the map and the robot's position on it will be wrong.
+
+Wheel calibration
+-----------------
+
+If the robot drives a little too far or too short, curves when it should drive straight, or turns too much or too little, calibrate its wheels.
+Press **Calibrate** and open the **Wheels** tab.
+It shows the robot model, its number of wheels, and the wheel settings:
+
+- **Wheel radius** and **Track width** (the distance between the left and right wheels).
+- **Left wheel radius** and **Right wheel radius**: small corrections (around 1.0) for a robot that curves when it should drive straight.
+  On robots with several motor boards, there is a pair for each board.
+
+You can change the values by hand, but the easiest way is the test drive below it.
+Clear a space in front of the robot and make a mark on the floor at a point on the robot, for example the front edge.
+
+1. **Drive straight:** set the distance (2 m by default, up to 5 m) and press **Start**.
+   The robot drives slowly forward and stops by itself.
+   Measure how far it really drove from your mark, and how far it ended up to the side (+ left, − right), and enter both.
+2. **Turn in place:** set the number of turns (1 to 10) and the direction, and press **Start**.
+   When the robot stops, enter how many degrees it is past your mark (+) or short of it (−).
+
+After each test, EZ-Map shows the corrected values. Press **Use these values**, then:
+
+- **Apply** on Gen 6 robots. The values go straight to the motor board; keep the robot powered on for about 6 seconds while it stores them.
+- **Save & Restart** on Gen 5 robots. The robot software restarts to use them.
+
+Do the straight test first and use its values, then the turn test.
+The longer the run, the smaller the effect of measuring errors, so use 2 to 3 m if you have the space.
+
+.. note::
+
+   On robots with several motor boards (4WD and 6WD), turning in place is dominated by the tyres sliding sideways, so it can't calibrate the track width.
+   There, use only the straight test and keep the measured track width.
+
+.. warning::
+
+   Stay next to the robot during a test drive. It stops by itself for obstacles in front of it (when the LiDAR is working), when the E-Stop is pressed, and when EZ-Map is closed or loses the connection, and **Stop** ends the test at any time.
 
 Driving the robot
 #################
@@ -497,6 +554,7 @@ Settings
 
 Press **Settings** for all configuration in one place:
 
+- **Robot:** the robot model (see `Choosing your robot`_).
 - **Navigation:** goal lock, the T-junction collision check, and the grid driving defaults.
 - **Startup:** the map and navigation defaults (see `Map and navigation defaults`_).
 - **Camera:** image topic and video rotation.
@@ -514,6 +572,30 @@ Press **Settings** for all configuration in one place:
 .. important::
 
    Rebooting or powering off the robot is not instant. It takes about a minute after you press the button.
+
+Updating EZ-Map
+###############
+
+EZ-Map and the rest of the robot software come from the Ubiquity Robotics package repository.
+To update them, connect the robot to a network with internet access (see :doc:`../driving/connecting`), SSH into it, and run:
+
+.. code-block:: bash
+
+    sudo apt update
+    sudo apt upgrade
+
+When the update finishes, reload EZ-Map in your browser.
+
+After flashing a fresh SD card, give the robot access to the repository once, with the user and token you received with your robot:
+
+.. code-block:: bash
+
+    sudo ubiquity-apt-activate --user <USER> --token <TOKEN>
+    sudo apt upgrade
+
+.. note::
+
+   If you lost your user or token, contact support@ubiquityrobotics.com for a new one.
 
 Next Steps
 ##########
