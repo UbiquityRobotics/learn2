@@ -55,6 +55,12 @@ pre,
     /* optional: wrap long lines */
 }
 
+/* Code boxes - removes the theme's square outer box so only the rounded one is shown */
+.rst-content div[class^="highlight"] {
+    border: none;
+    border-radius: 6px;
+}
+
 /* Logo - ensures the logo to show nicely in sidebar */
 .wy-side-nav-search .logo,
 .wy-side-nav-search>a:first-child {
