@@ -256,6 +256,12 @@ Once identified, you can see this IP address to SSH into the robot.
 
 You are now connected through the local network with the internet access.
 
+.. note::
+
+    The robot remembers your network and reconnects to it after every reboot.
+    If the robot loses the network and can't reconnect after 3 attempts, it switches back to its own Wi-Fi (``UbiquityRobotXXXX``, password ``robotseverywhere``) and stays there, so you can always reach it.
+    Connect to the robot's Wi-Fi as in :ref:`Option 1 <connect_AP>` (the robot is at ``192.168.0.1``) and connect it to your network again.
+
 .. **Coming soon:** step-by-step video tutorial.
 
 Test your connection by driving the robot: :doc:`./teleop`.

@@ -10,20 +10,19 @@ Introduction to EZ-Map
 
 |
 
-Welcome to **EZ-Map**. 
-This application will help you map a room using LiDAR, create routes for the robot to follow, and control the robot remotely with live video streaming.
+Welcome to **EZ-Map**.
+EZ-Map is a web application that runs on the robot and opens in any browser.
+With it you can:
 
-.. raw:: html
+- drive the robot remotely while watching its camera,
+- map a room with the LiDAR and save the map,
+- create routes for the robot to follow, with actions at each goal,
+- automate the robot with triggers, for example on the battery level or when it sees a marker.
 
-    <div style="display: flex; justify-content: center;"> 
-        <iframe 
-            width="560" height="315" 
-            src="https://www.youtube-nocookie.com/embed/r7kaECd3c0o"
-            frameborder="0" 
-            allowfullscreen 
-            referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-    </div>
+.. image:: /_static/ez_map/v2/overview_desktop.png
+   :alt: EZ-Map
+   :align: center
+   :width: 800px
 
 |
 
