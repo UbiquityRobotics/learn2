@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f5ce2530" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=54cca48d" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -68,6 +68,7 @@
 <p class="caption" role="heading"><span class="caption-text">Driving the Robot</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Connecting to the Robot</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prepare-your-computer-windows-macos-or-linux">Prepare Your Computer (Windows, macOS or Linux)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#option-1-connect-via-robot-s-wi-fi">Option 1: Connect via Robot’s Wi-Fi</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#option-2-connect-via-local-network">Option 2: Connect via Local Network</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#next-steps">Next Steps</a></li>
@@ -141,7 +142,58 @@ You can connect via this Wi-Fi or integrate the robot into your local network.</
 <p>While connected to the robot’s Wi-Fi, you will <strong>not</strong> have internet access.
 To use both the robot and the internet, switch to the local network option.</p>
 </div>
-<p>Before continuing, ensure your workstation is set up: <a class="reference internal" href="../requirements/workstation.html"><span class="doc">Setting up your Workstation</span></a>.</p>
+<p>To also run ROS 2 tools (such as RViz) on your own computer, set up a workstation: <a class="reference internal" href="../requirements/workstation.html"><span class="doc">Setting up your Workstation</span></a>.</p>
+<hr class="docutils" />
+<section id="prepare-your-computer-windows-macos-or-linux">
+<span id="prepare-computer"></span><h2>Prepare Your Computer (Windows, macOS or Linux)<a class="headerlink" href="#prepare-your-computer-windows-macos-or-linux" title="Link to this heading"></a></h2>
+<p>You can connect to the robot from <strong>Windows</strong>, <strong>macOS</strong> or <strong>Linux</strong>. Do this once, <strong>while you still have internet access</strong>.</p>
+<p>Select your operating system. The rest of the page will then show the steps for it:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="os" data-sync-id="windows" for="sd-tab-item-0">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<p><strong>1. Open a terminal</strong></p>
+<p>Open the <strong>Start</strong> menu, type <code class="docutils literal notranslate"><span class="pre">PowerShell</span></code> and press Enter.</p>
+<p><strong>2. Check that SSH is installed</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="n">-V</span>
+</pre></div>
+</div>
+<p>If you see a version number, SSH is installed. If PowerShell says that <code class="docutils literal notranslate"><span class="pre">ssh</span></code> is not recognized, open PowerShell with <strong>Run as administrator</strong> and install it:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Add-WindowsCapability</span> <span class="n">-Online</span> <span class="n">-Name</span> <span class="n">OpenSSH</span><span class="p">.</span><span class="n">Client</span><span class="p">~~~~</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0</span>
+</pre></div>
+</div>
+<p><strong>3. Install nmap</strong> (optional, helps you find the robot on your local network)</p>
+<p>Download the Windows installer from <a class="reference external" href="https://nmap.org/download.html#windows">nmap.org</a> and run it. Keep the default options, including <strong>Npcap</strong>.</p>
+<p>Close PowerShell and open it again, so that it finds the newly installed commands.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="os" data-sync-id="macos" for="sd-tab-item-1">
+macOS</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p><strong>1. Open a terminal</strong></p>
+<p>Press <strong>Cmd + Space</strong>, type <code class="docutils literal notranslate"><span class="pre">Terminal</span></code> and press Enter.</p>
+<p><strong>2. SSH</strong></p>
+<p>SSH is already installed on macOS.</p>
+<p><strong>3. Install nmap</strong> (optional, helps you find the robot on your local network)</p>
+<p>With <a class="reference external" href="https://brew.sh">Homebrew</a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>nmap
+</pre></div>
+</div>
+<p>If you don’t use Homebrew, download the macOS installer from <a class="reference external" href="https://nmap.org/download.html#macosx">nmap.org</a>.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="os" data-sync-id="linux" for="sd-tab-item-2">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<p><strong>1. Open a terminal</strong></p>
+<p>Press <strong>Ctrl + Alt + T</strong>, or open <strong>Terminal</strong> from your applications menu.</p>
+<p><strong>2. Install SSH and nmap</strong> (Ubuntu/Debian)</p>
+<p><code class="docutils literal notranslate"><span class="pre">nmap</span></code> is optional and helps you find the robot on your local network.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>openssh-client<span class="w"> </span>nmap
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 <hr class="docutils" />
 <section id="option-1-connect-via-robot-s-wi-fi">
 <span id="connect-ap"></span><h2>Option 1: Connect via Robot’s Wi-Fi<a class="headerlink" href="#option-1-connect-via-robot-s-wi-fi" title="Link to this heading"></a></h2>
@@ -171,7 +223,7 @@ To use both the robot and the internet, switch to the local network option.</p>
 <div class="line"><br /></div>
 </div>
 <ol class="arabic" start="3">
-<li><p>Open a terminal and SSH into the robot:</p>
+<li><p>Open a terminal on your computer (see <a class="reference internal" href="#prepare-computer"><span class="std std-ref">Prepare Your Computer</span></a>) and SSH into the robot. The command is the same on Windows, macOS and Linux:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>ubuntu@192.168.0.1
 </pre></div>
@@ -183,7 +235,7 @@ To use both the robot and the internet, switch to the local network option.</p>
 </div>
 </div></blockquote>
 </li>
-<li><p>Enter the SSH password when prompted: <strong>ubuntu</strong>. Note that the password will not be visible while typing.</p></li>
+<li><p>If you are asked whether you want to continue connecting, type <code class="docutils literal notranslate"><span class="pre">yes</span></code> and press Enter. Enter the SSH password when prompted: <strong>ubuntu</strong>. Note that the password will not be visible while typing.</p></li>
 </ol>
 <a class="reference internal image-reference" href="../_images/SSH_url.png"><img alt="SSH-ing to the robot through Robot's Wi-Fi" class="align-center" src="../_images/SSH_url.png" style="width: 400px;" />
 </a>
@@ -213,9 +265,9 @@ This is expected behavior, as the connection is switching from the robot’s Wi-
 </div>
 <ol class="arabic simple">
 <li><p>First connect to the robot via robots Wi-Fi (see <a class="reference internal" href="#connect-ap"><span class="std std-ref">Option 1</span></a>).</p></li>
-<li><p>From the SSH session, connect the robot to your Wi-Fi network:</p></li>
+<li><p>From the SSH session, connect the robot to your Wi-Fi network. This command runs on the robot, so it is the same on every operating system:</p></li>
 </ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nmcli<span class="w"> </span>device<span class="w"> </span>wifi<span class="w"> </span>connect<span class="w"> </span>&lt;Local_Netowork_name&gt;<span class="w"> </span>password<span class="w"> </span>&lt;password&gt;
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nmcli<span class="w"> </span>device<span class="w"> </span>wifi<span class="w"> </span>connect<span class="w"> </span>&lt;Local_Network_name&gt;<span class="w"> </span>password<span class="w"> </span>&lt;password&gt;
 </pre></div>
 </div>
 <p>Example:</p>
@@ -236,8 +288,16 @@ This is expected behavior, as the connection is switching from the robot’s Wi-
 <p>If your local Wi-Fi (SSID) does not appear in the list, restart the robot and try the connection process again.</p>
 </div>
 <ol class="arabic simple" start="3">
-<li><p>Find the robot’s new IP address on your router (hostname: <code class="docutils literal notranslate"><span class="pre">ubiquityrobotXXXX</span></code>).</p></li>
+<li><p>Connect your computer to the same local network as the robot, then find the robot’s new IP address (hostname: <code class="docutils literal notranslate"><span class="pre">ubiquityrobotXXXX</span></code>).</p></li>
 </ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Try the robot’s hostname first. Replace <code class="docutils literal notranslate"><span class="pre">XXXX</span></code> with the four characters from the name of your robot’s Wi-Fi:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>ubuntu@ubiquityrobotXXXX.local
+</pre></div>
+</div>
+<p>If this connects, you can skip the rest of this step and step 4. It does not work on every network. If it fails, find the IP address as described below.</p>
+</div>
 <p>You can find the robot’s IP address in two ways:</p>
 <ul class="simple">
 <li><p><strong>Simple way (if you have access to router credentials)</strong>: Log in to your router settings and locate the robot in the list of connected devices.</p></li>
@@ -246,13 +306,41 @@ This is expected behavior, as the connection is switching from the robot’s Wi-
 <ol class="loweralpha simple">
 <li><p><strong>Method 1 - Router Settings</strong></p></li>
 </ol>
-<p>If you know your router credentials, first determine your default gateway by running the following command in a local terminal:</p>
+<p>If you know your router credentials, first determine your default gateway by running the following command in a local terminal (not in the SSH session):</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="os" data-sync-id="windows" for="sd-tab-item-3">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">ipconfig</span>
+</pre></div>
+</div>
+<p>Find the adapter you are connected with (for example <code class="docutils literal notranslate"><span class="pre">Wireless</span> <span class="pre">LAN</span> <span class="pre">adapter</span> <span class="pre">Wi-Fi</span></code>) and look for the <code class="docutils literal notranslate"><span class="pre">Default</span> <span class="pre">Gateway</span></code> line:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Default Gateway . . . . . . . . . : 192.168.1.1
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="os" data-sync-id="macos" for="sd-tab-item-4">
+macOS</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>route<span class="w"> </span>-n<span class="w"> </span>get<span class="w"> </span>default
+</pre></div>
+</div>
+<p>Look for the <code class="docutils literal notranslate"><span class="pre">gateway</span></code> line:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gateway: 192.168.1.1
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="os" data-sync-id="linux" for="sd-tab-item-5">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>route
 </pre></div>
 </div>
-<p>You should see an output similar to:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>default<span class="w"> </span>via<span class="w"> </span><span class="m">192</span>.168.1.1
+<p>Look for the line that starts with <code class="docutils literal notranslate"><span class="pre">default</span> <span class="pre">via</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>default via 192.168.1.1
 </pre></div>
+</div>
+</div>
 </div>
 <p>The IP address shown is your default gateway.
 Enter this IP into your web browser to open the router login page.</p>
@@ -267,38 +355,101 @@ It should appear as <code class="docutils literal notranslate"><span class="pre"
 <ol class="loweralpha simple" start="2">
 <li><p><strong>Method 2 - Using</strong> <code class="docutils literal notranslate"><span class="pre">nmap</span></code></p></li>
 </ol>
-<p>First, install <code class="docutils literal notranslate"><span class="pre">nmap</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nmap
+<p>If you haven’t installed <code class="docutils literal notranslate"><span class="pre">nmap</span></code> yet, see <a class="reference internal" href="#prepare-computer"><span class="std std-ref">Prepare Your Computer</span></a>.</p>
+<p>Find your computer’s IP address and network mask, then scan the network. Run these commands in a local terminal (not in the SSH session):</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="os" data-sync-id="windows" for="sd-tab-item-6">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<p>Find your IP address and mask:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">ipconfig</span>
 </pre></div>
 </div>
-<p>Next, determine your device’s IP address and network interface.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ip</span> <span class="n">route</span> <span class="n">get</span> <span class="mf">1.1.1.1</span>
+<p>Under the adapter you are connected with (for example <code class="docutils literal notranslate"><span class="pre">Wireless</span> <span class="pre">LAN</span> <span class="pre">adapter</span> <span class="pre">Wi-Fi</span></code>), look for these two lines:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>IPv4 Address. . . . . . . . . . . : 192.168.1.100
+Subnet Mask . . . . . . . . . . . : 255.255.255.0
 </pre></div>
 </div>
-<p>The output will include your device’s source IP address and the interface name (for example, <code class="docutils literal notranslate"><span class="pre">wlp</span></code>, or <code class="docutils literal notranslate"><span class="pre">enp</span></code>.).</p>
-<p>Now find the network mask:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ip</span> <span class="o">-</span><span class="n">brief</span> <span class="n">addr</span>
+<p>Convert the subnet mask to its short form using the <a class="reference internal" href="#subnet-masks"><span class="std std-ref">table below</span></a>. Here, <code class="docutils literal notranslate"><span class="pre">255.255.255.0</span></code> is <code class="docutils literal notranslate"><span class="pre">24</span></code>.</p>
+<p>Scan the network:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">nmap</span> <span class="n">-sn</span> <span class="p">&lt;</span><span class="n">IP</span><span class="p">&gt;/&lt;</span><span class="n">MASK</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<p>This command lists the active network interfaces on your device.
-Locate the same interface identified in the previous step.
-The IP address will include a suffix such as <code class="docutils literal notranslate"><span class="pre">/&lt;mask&gt;</span></code>.
-Copy the full address together with the mask.</p>
-<p>Run the following command:</p>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="os" data-sync-id="macos" for="sd-tab-item-7">
+macOS</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<p>Find the name of your network interface:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>route<span class="w"> </span>-n<span class="w"> </span>get<span class="w"> </span>default
+</pre></div>
+</div>
+<p>Look for the <code class="docutils literal notranslate"><span class="pre">interface</span></code> line, for example <code class="docutils literal notranslate"><span class="pre">interface:</span> <span class="pre">en0</span></code>. Use that name in the next two commands, which print your IP address and your subnet mask:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ipconfig<span class="w"> </span>getifaddr<span class="w"> </span>en0
+ipconfig<span class="w"> </span>getoption<span class="w"> </span>en0<span class="w"> </span>subnet_mask
+</pre></div>
+</div>
+<p>Convert the subnet mask to its short form using the <a class="reference internal" href="#subnet-masks"><span class="std std-ref">table below</span></a>. For example, <code class="docutils literal notranslate"><span class="pre">255.255.255.0</span></code> is <code class="docutils literal notranslate"><span class="pre">24</span></code>.</p>
+<p>Scan the network:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nmap<span class="w"> </span>-sn<span class="w"> </span>&lt;IP&gt;/&lt;MASK&gt;
 </pre></div>
 </div>
+</div>
+<input id="sd-tab-item-8" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="os" data-sync-id="linux" for="sd-tab-item-8">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
+<p>Determine your device’s IP address and network interface:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">1</span>.1.1.1
+</pre></div>
+</div>
+<p>The output includes your IP address (after <code class="docutils literal notranslate"><span class="pre">src</span></code>) and the interface name (after <code class="docutils literal notranslate"><span class="pre">dev</span></code>, for example <code class="docutils literal notranslate"><span class="pre">wlp2s0</span></code> or <code class="docutils literal notranslate"><span class="pre">enp3s0</span></code>).</p>
+<p>Now find the network mask:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>-brief<span class="w"> </span>addr
+</pre></div>
+</div>
+<p>Locate the same interface in the list. Its IP address ends with the mask, for example <code class="docutils literal notranslate"><span class="pre">192.168.1.100/24</span></code>. Copy the full address together with the mask.</p>
+<p>Scan the network:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nmap<span class="w"> </span>-sn<span class="w"> </span>&lt;IP&gt;/&lt;MASK&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p>For example, with the IP address <code class="docutils literal notranslate"><span class="pre">192.168.1.100</span></code> and the mask <code class="docutils literal notranslate"><span class="pre">24</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nmap<span class="w"> </span>-sn<span class="w"> </span><span class="m">192</span>.168.1.100/24
+</pre></div>
+</div>
+<p id="subnet-masks">Common subnet masks and their short form:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Subnet mask</p></th>
+<th class="head"><p>Short form</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">255.255.255.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">255.255.254.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">23</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">255.255.252.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">255.255.0.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+</tr>
+</tbody>
+</table>
 <p>This scans your network and returns a list of connected devices along with their IP addresses.
-Look for the hostname <code class="docutils literal notranslate"><span class="pre">ubiquityrobotXXXXX</span></code>.</p>
-<p>Once identified, you can see this IP address to SSH into the robot.</p>
+Look for the hostname <code class="docutils literal notranslate"><span class="pre">ubiquityrobotXXXX</span></code>.</p>
+<p>If no hostnames are shown, run the scan again with administrator rights: put <code class="docutils literal notranslate"><span class="pre">sudo</span></code> in front of the command on macOS and Linux, or open PowerShell with <strong>Run as administrator</strong> on Windows. The list then also shows the manufacturer of each device. The robot appears as a <strong>Raspberry Pi</strong>.</p>
+<p>Once identified, you can use this IP address to SSH into the robot.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">nmap</span></code> command will only detect the robot if it is on the same local network.
 Ensure your computer is connected to the same network that the robot was connected to in the previous step.</p>
 </div>
 <ol class="arabic simple" start="4">
-<li><p>SSH into the robot using the IP:</p></li>
+<li><p>SSH into the robot using the IP. The command is the same on every operating system:</p></li>
 </ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>ubuntu@<span class="o">[</span>ROBOT_IP<span class="o">]</span>
 </pre></div>
@@ -367,10 +518,6 @@ A good first step is driving the robot manually.</p>
       
       
         <dd><a href="https://learn2.ubiquityrobotics.com/ezmap-v2-docs-preview/">ezmap-v2-docs-preview</a></dd>
-        
-      
-      
-        <dd><a href="https://learn2.ubiquityrobotics.com/fix/code-box-style/">fix/code-box-style</a></dd>
         
       
        <strong> 

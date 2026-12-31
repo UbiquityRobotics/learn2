@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f5ce2530" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=54cca48d" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -165,7 +165,12 @@ It runs the same operating system as the robot, allowing you to:</p>
 </section>
 <section id="requirements-for-a-workstation">
 <h2>Requirements for a Workstation<a class="headerlink" href="#requirements-for-a-workstation" title="Link to this heading"></a></h2>
-<p>To work with our robots, a ROS 2-compatible workstation is required. We recommend:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Using Windows or macOS?</strong> You don’t need this setup to connect to the robot and drive it. SSH and EZ-Map work from any operating system, see <a class="reference internal" href="../driving/connecting.html"><span class="doc">Connecting to the Robot</span></a>.
+You need Ubuntu only to run ROS 2 tools, such as RViz or the simulation, on your own computer.</p>
+</div>
+<p>To run ROS 2 tools on your own computer, a ROS 2-compatible workstation is required. We recommend:</p>
 <ul class="simple">
 <li><p><strong>Operating System</strong>: Ubuntu 24.04 LTS</p></li>
 <li><p><strong>ROS 2 Distribution</strong>: Jazzy (officially supported)</p></li>
@@ -395,10 +400,6 @@ simply close the terminal window or unset the configuration variables:</p>
       
       
         <dd><a href="https://learn2.ubiquityrobotics.com/ezmap-v2-docs-preview/">ezmap-v2-docs-preview</a></dd>
-        
-      
-      
-        <dd><a href="https://learn2.ubiquityrobotics.com/fix/code-box-style/">fix/code-box-style</a></dd>
         
       
        <strong> 
