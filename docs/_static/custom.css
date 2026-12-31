@@ -102,3 +102,31 @@ pre,
 .wy-nav-side {
     padding-bottom: 0 !important;
 }
+
+/* Operating system tabs - makes them look like buttons so they are easy to notice */
+.sd-tab-set {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.sd-tab-set > label.sd-tab-label {
+    margin-right: 8px;
+    padding: 6px 18px;
+    border: 1px solid #2980b9;
+    border-radius: 6px;
+    background: #fff;
+    color: #1f6391;
+    font-size: 1em;
+}
+
+.sd-tab-set > input:checked + label.sd-tab-label,
+.sd-tab-set > input:not(:checked) + label.sd-tab-label:hover {
+    border-color: #1f6391;
+    background: #1f6391;
+    color: #fff;
+}
+
+.sd-tab-set > .sd-tab-content {
+    margin-top: 12px;
+}
