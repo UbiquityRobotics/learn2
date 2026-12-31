@@ -60,7 +60,14 @@
 <li class="toctree-l2"><a class="reference internal" href="#what-is-a-workstation">What is a Workstation?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#requirements-for-a-workstation">Requirements for a Workstation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#setting-up-the-desktop-workstation">Setting up the Desktop Workstation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#setting-up-a-virtual-machine">Setting up a Virtual Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#setting-up-a-virtual-machine">Setting up a Virtual Machine</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#step-1-create-the-virtual-machine">Step 1: Create the Virtual Machine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-2-install-ubuntu">Step 2: Install Ubuntu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-3-install-ros-2-jazzy">Step 3: Install ROS 2 Jazzy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-4-connect-to-the-robot">Step 4: Connect to the Robot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#using-docker-instead">Using Docker Instead</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#testing-the-connection">Testing the connection</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#testing-ubuntu-installation">Testing Ubuntu Installation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing-ros-2-installation">Testing ROS 2 Installation</a></li>
@@ -168,7 +175,7 @@ It runs the same operating system as the robot, allowing you to:</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Using Windows or macOS?</strong> You don’t need this setup to connect to the robot and drive it. SSH and EZ-Map work from any operating system, see <a class="reference internal" href="../driving/connecting.html"><span class="doc">Connecting to the Robot</span></a>.
-You need Ubuntu only to run ROS 2 tools, such as RViz or the simulation, on your own computer.</p>
+You need Ubuntu only to run ROS 2 tools, such as RViz or the simulation, on your own computer. You can run it in a <a class="reference internal" href="#virtual-machine"><span class="std std-ref">virtual machine</span></a>, or use <a class="reference internal" href="#docker-setup"><span class="std std-ref">Docker</span></a> for the terminal tools.</p>
 </div>
 <p>To run ROS 2 tools on your own computer, a ROS 2-compatible workstation is required. We recommend:</p>
 <ul class="simple">
@@ -186,7 +193,7 @@ You need Ubuntu only to run ROS 2 tools, such as RViz or the simulation, on your
 <p>We will not cover how to install Ubuntu 24.04 itself, since there are many good guides available.
 Instead, here are some useful resources:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://ubuntu.com/download/desktop">Download Ubuntu 24.04 Desktop</a></p></li>
+<li><p><a class="reference external" href="https://releases.ubuntu.com/24.04/">Download Ubuntu 24.04 Desktop</a> (choose the <strong>Desktop image</strong>)</p></li>
 <li><p><a class="reference external" href="https://onlinux.systems/guides/20240925_ubuntu-2404-installation-guide/">Installation Guide for Ubuntu 24.04</a></p></li>
 </ul>
 <p>Once Ubuntu 24.04 is installed and configured, you can proceed with setting up <strong>ROS 2 Jazzy</strong>.
@@ -197,10 +204,171 @@ We recommend following the official ROS 2 installation guide:</p>
 <p>This will walk you through the step-by-step installation process.</p>
 </section>
 <section id="setting-up-a-virtual-machine">
-<h2>Setting up a Virtual Machine<a class="headerlink" href="#setting-up-a-virtual-machine" title="Link to this heading"></a></h2>
+<span id="virtual-machine"></span><h2>Setting up a Virtual Machine<a class="headerlink" href="#setting-up-a-virtual-machine" title="Link to this heading"></a></h2>
+<p>A virtual machine runs Ubuntu 24.04 in a window on your Windows, macOS or Linux computer, without changing your existing system.
+If your computer already runs Ubuntu 24.04, you don’t need one.</p>
+<p>Your computer should have:</p>
+<ul class="simple">
+<li><p>At least 16 GB of memory, so that 8 GB can go to the virtual machine</p></li>
+<li><p>At least 50 GB of free disk space</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Set everything up <strong>while you have internet access</strong>. You will not have it while connected to the robot’s Wi-Fi.</p>
+</div>
+<section id="step-1-create-the-virtual-machine">
+<h3>Step 1: Create the Virtual Machine<a class="headerlink" href="#step-1-create-the-virtual-machine" title="Link to this heading"></a></h3>
+<p>Select the operating system of your computer:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="os" data-sync-id="windows" for="sd-tab-item-0">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<ol class="arabic simple">
+<li><p>Download <a class="reference external" href="https://www.virtualbox.org/wiki/Downloads">VirtualBox</a> for <strong>Windows hosts</strong> and install it.</p></li>
+<li><p>Download the <strong>Desktop image</strong> (<code class="docutils literal notranslate"><span class="pre">amd64</span></code>) from the <a class="reference external" href="https://releases.ubuntu.com/24.04/">Ubuntu 24.04 page</a>.</p></li>
+<li><p>Open VirtualBox and click <strong>New</strong>. Enter a name and select the downloaded Ubuntu file as the <strong>ISO image</strong>.</p></li>
+<li><p>Turn <strong>off</strong> the unattended installation. Otherwise your Ubuntu user may not be allowed to use <code class="docutils literal notranslate"><span class="pre">sudo</span></code>.</p></li>
+<li><p>Set the memory to <strong>8192 MB</strong>, the processors to <strong>4</strong> (or half of what your computer has) and the disk size to <strong>40 GB</strong>.</p></li>
+<li><p>Finish the wizard and click <strong>Start</strong>.</p></li>
+</ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A guide for running a virtual machine setup will be provided soon.</p>
+<p>If VirtualBox reports that VT-x or AMD-V is not available or is disabled, enable virtualization in your computer’s BIOS/UEFI settings.</p>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="os" data-sync-id="macos" for="sd-tab-item-1">
+macOS</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p>Open the Apple menu and select <strong>About This Mac</strong> to see which chip you have.</p>
+<p><strong>Apple Silicon (M1 or newer)</strong></p>
+<ol class="arabic simple">
+<li><p>Download <a class="reference external" href="https://mac.getutm.app">UTM</a> and install it.</p></li>
+<li><p>Download the <strong>64-bit ARM desktop image</strong> (<code class="docutils literal notranslate"><span class="pre">ubuntu-24.04.x-desktop-arm64.iso</span></code>) from the <a class="reference external" href="https://cdimage.ubuntu.com/releases/24.04/release/">Ubuntu 24.04 ARM page</a>. The normal <code class="docutils literal notranslate"><span class="pre">amd64</span></code> image does not work here.</p></li>
+<li><p>Open UTM, click <strong>+</strong>, then select <strong>Virtualize</strong> and <strong>Linux</strong>.</p></li>
+<li><p>Set the memory to <strong>8192 MB</strong> and the CPU cores to <strong>4</strong>, and select the downloaded Ubuntu file as the boot ISO image.</p></li>
+<li><p>Set the disk size to <strong>40 GB</strong>, save the virtual machine and start it.</p></li>
+</ol>
+<p><strong>Intel</strong></p>
+<ol class="arabic simple">
+<li><p>Download <a class="reference external" href="https://www.virtualbox.org/wiki/Downloads">VirtualBox</a> for <strong>macOS / Intel hosts</strong> and install it.</p></li>
+<li><p>Follow steps 2 to 6 from the <strong>Windows</strong> tab.</p></li>
+</ol>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="os" data-sync-id="linux" for="sd-tab-item-2">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<ol class="arabic">
+<li><p>Install VirtualBox (Ubuntu/Debian):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>virtualbox
+</pre></div>
+</div>
+<p>If your distribution does not offer this package, download it from the <a class="reference external" href="https://www.virtualbox.org/wiki/Linux_Downloads">VirtualBox page</a>.</p>
+</li>
+<li><p>Download the <strong>Desktop image</strong> (<code class="docutils literal notranslate"><span class="pre">amd64</span></code>) from the <a class="reference external" href="https://releases.ubuntu.com/24.04/">Ubuntu 24.04 page</a>.</p></li>
+<li><p>Open VirtualBox and click <strong>New</strong>. Enter a name and select the downloaded Ubuntu file as the <strong>ISO image</strong>.</p></li>
+<li><p>Turn <strong>off</strong> the unattended installation. Otherwise your Ubuntu user may not be allowed to use <code class="docutils literal notranslate"><span class="pre">sudo</span></code>.</p></li>
+<li><p>Set the memory to <strong>8192 MB</strong>, the processors to <strong>4</strong> (or half of what your computer has) and the disk size to <strong>40 GB</strong>.</p></li>
+<li><p>Finish the wizard and click <strong>Start</strong>.</p></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="step-2-install-ubuntu">
+<h3>Step 2: Install Ubuntu<a class="headerlink" href="#step-2-install-ubuntu" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>In the virtual machine window, select <strong>Try or Install Ubuntu</strong> and follow the installer.</p></li>
+<li><p>When asked how to install, choose <strong>Erase disk and install Ubuntu</strong>. Inside the virtual machine this erases only its own virtual disk, not your computer.</p></li>
+<li><p>Restart when the installer asks for it. If the virtual machine hangs on a black screen or opens the installer again, shut it down, remove the Ubuntu ISO from its CD/DVD drive and start it again.</p></li>
+</ol>
+<p>To let the window resize and to share the clipboard, open a terminal in Ubuntu and install the guest tools.</p>
+<p>For VirtualBox:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>virtualbox-guest-utils<span class="w"> </span>virtualbox-guest-x11
+</pre></div>
+</div>
+<p>For UTM:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>spice-vdagent
+</pre></div>
+</div>
+<p>Then restart the virtual machine. In VirtualBox, also select <strong>Devices &gt; Shared Clipboard &gt; Bidirectional</strong>.</p>
+</section>
+<section id="step-3-install-ros-2-jazzy">
+<h3>Step 3: Install ROS 2 Jazzy<a class="headerlink" href="#step-3-install-ros-2-jazzy" title="Link to this heading"></a></h3>
+<p>Inside the virtual machine, follow the official <a class="reference external" href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html">ROS 2 Jazzy Installation Guide</a> and choose the <strong>Desktop Install</strong>, which includes RViz.</p>
+<p>Then load ROS 2 automatically in every new terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">"source /opt/ros/jazzy/setup.bash"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+</section>
+<section id="step-4-connect-to-the-robot">
+<h3>Step 4: Connect to the Robot<a class="headerlink" href="#step-4-connect-to-the-robot" title="Link to this heading"></a></h3>
+<p>Keep the default network setting of the virtual machine (<strong>NAT</strong> in VirtualBox, <strong>Shared Network</strong> in UTM). The virtual machine then uses the connection of your computer.</p>
+<ol class="arabic">
+<li><p>Connect <strong>your computer</strong>, not the virtual machine, to the same network as the robot: <a class="reference internal" href="../driving/connecting.html"><span class="doc">Connecting to the Robot</span></a>.</p></li>
+<li><p>In the virtual machine, check that you can reach the robot. Use its IP address, because the <code class="docutils literal notranslate"><span class="pre">.local</span></code> name may not work from a virtual machine:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>ubuntu@&lt;ROBOT_IP&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Close the SSH session with <code class="docutils literal notranslate"><span class="pre">exit</span></code> and follow the <a class="reference internal" href="#zenoh-setup"><span class="std std-ref">Zenoh Setup</span></a>. The virtual machine needs it to see the robot’s ROS 2 topics.</p></li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If RViz crashes or its window stays black, start it without graphics acceleration:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">LIBGL_ALWAYS_SOFTWARE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>rviz2
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="using-docker-instead">
+<span id="docker-setup"></span><h2>Using Docker Instead<a class="headerlink" href="#using-docker-instead" title="Link to this heading"></a></h2>
+<p>Docker is a lighter alternative if you need only the ROS 2 <strong>terminal tools</strong>, such as listing topics or driving the robot with the keyboard.
+For RViz and the simulation, use Ubuntu or a virtual machine.</p>
+<ol class="arabic">
+<li><p>Install Docker while you have internet access:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="os" data-sync-id="windows" for="sd-tab-item-3">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<p>Install <a class="reference external" href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop for Windows</a> and start it. Run the next commands in PowerShell.</p>
+</div>
+<input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="os" data-sync-id="macos" for="sd-tab-item-4">
+macOS</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<p>Install <a class="reference external" href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for Mac</a> and start it. Choose the version for your chip (Apple Silicon or Intel). Run the next commands in Terminal.</p>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="os" data-sync-id="linux" for="sd-tab-item-5">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<p>Install <a class="reference external" href="https://docs.docker.com/engine/install/">Docker Engine</a>. If you get a permission error, put <code class="docutils literal notranslate"><span class="pre">sudo</span></code> in front of the <code class="docutils literal notranslate"><span class="pre">docker</span></code> commands.</p>
+</div>
+</div>
+</li>
+<li><p>Create a container with ROS 2 Jazzy and open a terminal in it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--name<span class="w"> </span>ros2-jazzy<span class="w"> </span>ros:jazzy
+</pre></div>
+</div>
+</li>
+<li><p>Inside the container, install Zenoh and the keyboard teleoperation tool:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>update
+apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ros-jazzy-rmw-zenoh-cpp<span class="w"> </span>ros-jazzy-teleop-twist-keyboard
+</pre></div>
+</div>
+</li>
+<li><p>Connect your computer to the same network as the robot: <a class="reference internal" href="../driving/connecting.html"><span class="doc">Connecting to the Robot</span></a>.</p></li>
+<li><p>Inside the container, run the commands from <a class="reference internal" href="#configure-terminal"><span class="std std-ref">Configure Workstation Terminal</span></a>, then check that you can see the robot’s topics:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+</pre></div>
+</div>
+</li>
+</ol>
+<p>To leave the container, type <code class="docutils literal notranslate"><span class="pre">exit</span></code>. To open it again later, run the following command and repeat step 5:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>start<span class="w"> </span>-ai<span class="w"> </span>ros2-jazzy
+</pre></div>
 </div>
 </section>
 <section id="testing-the-connection">
@@ -245,6 +413,7 @@ If you are still waiting, you can skip this section until your robot arrives.</p
 </div>
 <p>Once Ubuntu and ROS 2 are confirmed working, you can test the connection to your robot.
 First, follow the connection guide: <a class="reference internal" href="../driving/connecting.html"><span class="doc">Connecting to the Robot</span></a>.</p>
+<p>If you use a virtual machine or Docker, complete the <a class="reference internal" href="#zenoh-setup"><span class="std std-ref">Zenoh Setup</span></a> first.</p>
 <p>After connecting, list the active ROS 2 topics:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list
 </pre></div>
@@ -271,7 +440,7 @@ The goal is simply to confirm that your workstation is correctly connected to th
 </section>
 </section>
 <section id="zenoh-setup">
-<h2>Zenoh Setup<a class="headerlink" href="#zenoh-setup" title="Link to this heading"></a></h2>
+<span id="id1"></span><h2>Zenoh Setup<a class="headerlink" href="#zenoh-setup" title="Link to this heading"></a></h2>
 <p>Zenoh is a communication middleware that enables efficient data exchange between distributed systems, such as your workstation and robot. It is particularly useful for robotics because it handles unstable network connections (like Wi-Fi) much better than the default ROS 2 middleware.</p>
 <section id="installation-prerequisites">
 <h3>Installation Prerequisites<a class="headerlink" href="#installation-prerequisites" title="Link to this heading"></a></h3>
@@ -298,7 +467,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <p>You should see output similar to <code class="docutils literal notranslate"><span class="pre">[PID]</span> <span class="pre">rmw_zenohd</span></code>. If you see nothing, the router is not running.</p>
 </section>
 <section id="step-2-configure-workstation-terminal">
-<h4>Step 2: Configure Workstation Terminal<a class="headerlink" href="#step-2-configure-workstation-terminal" title="Link to this heading"></a></h4>
+<span id="configure-terminal"></span><h4>Step 2: Configure Workstation Terminal<a class="headerlink" href="#step-2-configure-workstation-terminal" title="Link to this heading"></a></h4>
 <p>Open a new terminal on your computer. Run the following commands to configure this specific terminal session to connect to the robot.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
