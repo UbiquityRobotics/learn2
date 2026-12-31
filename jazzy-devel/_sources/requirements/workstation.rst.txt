@@ -27,7 +27,12 @@ In short, the workstation is your main interface for programming, debugging, and
 Requirements for a Workstation
 ##############################
 
-To work with our robots, a ROS 2-compatible workstation is required. We recommend:
+.. note::
+
+    **Using Windows or macOS?** You don't need this setup to connect to the robot and drive it. SSH and EZ-Map work from any operating system, see :doc:`../driving/connecting`.
+    You need Ubuntu only to run ROS 2 tools, such as RViz or the simulation, on your own computer.
+
+To run ROS 2 tools on your own computer, a ROS 2-compatible workstation is required. We recommend:
 
 - **Operating System**: Ubuntu 24.04 LTS
 - **ROS 2 Distribution**: Jazzy (officially supported)
